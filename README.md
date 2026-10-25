@@ -1,0 +1,52 @@
+# indic-normalize
+
+Zero-dependency Python toolkit for cleaning **mixed Hindi / Marathi / English** text: script detection, Indic-digit conversion, and exact parsing of Indian money amounts like `₹1.5 crore`.
+
+```python
+from indic_normalize import find_amounts, normalize_numerals, script_spans, clean_for_nlp
+
+text = "Maine ₹1.5 crore ka loan liya, EMI Rs. 2,50,000 hai। मुझे १.५ करोड़ चाहिए आणि २ कोटी पण. Call 2L now"
+for a in find_amounts(text):
+    print(a.text, a.value)
+# ₹1.5 crore 15000000
+# Rs. 2,50,000 250000
+# १.५ करोड़ 15000000
+# २ कोटी 20000000
+# 2L 200000
+
+normalize_numerals("मूल्य ₹१,२५,०००")      # 'मूल्य ₹1,25,000'
+clean_for_nlp("  नमस्ते​   दुनिया  १२३ ")  # 'नमस्ते दुनिया 123'
+[(s.script.value, s.text) for s in script_spans("hello नमस्ते 12")]
+# [('LATIN', 'hello '), ('DEVANAGARI', 'नमस्ते 12')]
+```
+
+## Install
+```bash
+pip install indic-normalize   # not yet published; see Status
+```
+
+## API
+| Function | Purpose |
+|---|---|
+| `detect_script(text)` | One `Script` (Latin, Devanagari, Bengali, ... ), `MIXED`, or `NONE` |
+| `script_spans(text)` | Contiguous script runs that tile the whole string |
+| `normalize_numerals(text)` | Any Unicode decimal digit to ASCII, length-preserving |
+| `parse_indian_amount(text)` | Whole string is one amount, else `ValueError`; exact `Decimal` |
+| `find_amounts(text)` | All amounts in running text, with offsets |
+| `clean_for_nlp(text)` | NFC, zero-width removal (keeps conjunct joiners), nukta fold, digits, whitespace; idempotent |
+
+Units understood: thousand/`k`/`हजार`, lakh/`L`/`लाख`, crore/`Cr`/`करोड़`/`कोटी`, arab/`अरब`/`अब्ज`. Currency: `₹`, `Rs.`, `INR`, `रु`, `रुपये`, `rupees`. Values are `Decimal`, never `float`.
+
+Full contract and known limits: [docs/design.md](docs/design.md). Prior art: [docs/prior-art.md](docs/prior-art.md).
+
+## Measured (Python 3.10, Windows, 100-char mixed sentence, single run of this machine)
+- Tests: 159 passing, 100% line coverage (pytest + hypothesis).
+- `find_amounts` ~51 us, `clean_for_nlp` ~37 us, `script_spans` ~60 us, `normalize_numerals` ~20 us per call.
+
+## Limits (v0.1)
+No negative amounts, no spoken number words (`डेढ़ लाख`, `सव्वा`), no non-INR currencies, no Romanised unit spellings like `hazaar`, no Romanised-Hinglish spelling normalisation (see `dhvani` for that).
+
+## Status
+Pre-release 0.1.0, not yet on PyPI.
+
+License: MIT
