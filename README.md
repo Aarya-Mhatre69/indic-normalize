@@ -1,14 +1,34 @@
-# Nirnay (निर्णय)
+<div align="center">
 
-**Maharashtra Government Resolutions, read into data you can check.**
+# नि · Nirnay (निर्णय)
 
-A GR is a Marathi PDF whose text layer is usually broken: copy a line and you get garbled Devanagari. Nirnay reads the page itself, pulls out the facts, and keeps the page and box each one came from, so a person can check any value in a second.
+### Read every GR. Trace every rupee.
 
-**[Live demo](https://nirnay-demo-beta.vercel.app)** (read-only, 38 real GRs)
+Maharashtra Government Resolutions, turned from Marathi PDFs into data you can check.
 
-![Nirnay home page](docs/img/home.jpg)
+[![CI](https://github.com/Aarya-Mhatre69/indic-normalize/actions/workflows/ci.yml/badge.svg?branch=nirnay)](https://github.com/Aarya-Mhatre69/indic-normalize/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/license-MIT-c25605)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-6e2231)
+![Marathi first](https://img.shields.io/badge/%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%A0%E0%A5%80-first-2f6b16)
 
-> Independent open-source project. Not an official website and not affiliated with the Government of Maharashtra.
+**[Try the live demo](https://nirnay-demo-beta.vercel.app)** &nbsp;·&nbsp; **[Watch with sound (20 s)](docs/video/nirnay.mp4)** &nbsp;·&nbsp; **[Run it yourself](#run-it)**
+
+[![Nirnay in 20 seconds: a copied GR line pastes as gibberish; Nirnay reads the page, boxes each fact, checks the digits and exports CSV](docs/video/nirnay.gif)](docs/video/nirnay.mp4)
+
+</div>
+
+## Why this exists
+
+Copy a line out of a Government Resolution and this is often what you paste:
+
+| On the page | In your clipboard |
+|---|---|
+| शासन निर्णय | िािंन शनणणय |
+| नगर विकास विभाग | नगर शिकािं शिभाग |
+
+Search fails, spreadsheets fail, and the money inside stays locked in PDFs. Nirnay reads the page itself, pulls out the facts, and keeps the page and box each one came from, so a person can check any value in a second.
+
+> Independent open-source project. Not an official website and not affiliated with the Government of Maharashtra. The live demo is a read-only snapshot of 38 public GRs.
 
 ## What you get from one GR
 
@@ -37,7 +57,9 @@ Open http://localhost:8000, then import a GR by its 18-digit code or upload a PD
 
 There is **no login yet**, so the compose file listens on `127.0.0.1` only. Do not expose it to a network as it is.
 
-![Workspace listing the GRs](docs/img/workspace.jpg)
+| Home | Workspace |
+|---|---|
+| ![Nirnay home page](docs/img/home.jpg) | ![Workspace listing the GRs](docs/img/workspace.jpg) |
 
 ## How it works
 
@@ -140,6 +162,14 @@ npm run dev
 ```
 
 The dev server expects the API on `localhost:8000`. The read-only demo is a static snapshot of a running instance: `uv run --package nirnay python scripts/build_demo.py`, then build `web/` with `VITE_DEMO=1`.
+
+## Help wanted
+
+- **Hand-check GRs.** Real accuracy is not measured yet; checked examples are the most useful thing you can add.
+- **Broken pages.** Open an issue with the GR code when a fact is read wrongly.
+- **Harder amounts.** Spoken forms such as `डेढ़ लाख` and `सव्वा` are not parsed yet.
+
+If it is useful to you, a star helps others find it.
 
 ## License
 
