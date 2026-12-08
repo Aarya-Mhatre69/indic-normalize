@@ -16,3 +16,8 @@ htmlcov/
 .ruff_cache/
 .pytest_cache/
 .hypothesis/
+
+# Nirnay service data (downloaded GR PDFs, OCR cache, sqlite)
+data/
+*.sqlite3
+node_modules/

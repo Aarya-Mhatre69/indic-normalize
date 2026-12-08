@@ -27,13 +27,13 @@ Uses `unicodedata.decimal(ch)` for category Nd. Handles Devanagari, Bengali, Gur
 ## Amount grammar (parse_indian_amount / find_amounts)
 ```
 amount   := [cur] ws? number ws? [unit] | number ws? [unit] ws? [cur-word]
-cur      := ₹ | Rs | Rs. | INR | रु | रु. | रुपये/रुपए/रूपये (as suffix, with or without number-unit)
+cur      := ₹ | Rs | Rs. | INR | रु | रु. | रुपये/रुपए/रूपये/रुपया (prefix or suffix)
 number   := digits (ASCII or any Indic Nd digits), optional Indian OR western grouping commas, optional .decimals
 unit     := thousand | lakh | crore | arab | k
 ```
 Unit aliases (case-insensitive for Latin; matched on word boundary):
 - thousand ×10^3: `thousand`, `k`, `हजार`, `हज़ार`, `हजार` (Marathi same spelling)
-- lakh ×10^5: `lakh`, `lakhs`, `lac`, `lacs`, `l` (only directly attached, e.g. `2L`), `लाख`
+- lakh ×10^5: `lakh`, `lakhs`, `lac`, `lacs`, `l` (only directly attached, e.g. `2L`), `लाख`, `लक्ष` (Marathi, common in GRs)
 - crore ×10^7: `crore`, `crores`, `cr`, `cr.`, `करोड़`, `करोड`, `कोटी`
 - arab ×10^9: `arab`, `arabs`, `अरब`, `अब्ज`
 

@@ -1,0 +1,24 @@
+[project]
+name = "nirnay"
+version = "0.1.0"
+description = "Nirnay: turn Maharashtra Government Resolutions (Marathi PDFs) into sourced, structured data."
+requires-python = ">=3.10"
+dependencies = [
+    "indic-normalize",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
+    "httpx>=0.27",
+    "pypdfium2>=4.30",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+surya = ["surya-ocr>=0.17"]
+
+[tool.uv.sources]
+indic-normalize = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"

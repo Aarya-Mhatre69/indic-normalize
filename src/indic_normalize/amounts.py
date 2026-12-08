@@ -36,7 +36,7 @@ _NOT_BEFORE_WORD = rf"(?<!{_WORD})(?<![_\d])"
 _NOT_AFTER_WORD = rf"(?!{_WORD}|_)"
 _H = r"[^\S\r\n]*"  # horizontal whitespace
 
-_PRE_CUR = rf"(?:₹|{_ci('Rs')}\.?|{_ci('INR')}|र[ुू]\.?)"
+_PRE_CUR = rf"(?:₹|रुपये|रुपए|रूपये|रुपया|{_ci('Rs')}\.?|{_ci('INR')}|र[ुू]\.?)"
 _SUF_CUR = (
     r"(?:₹|रुपये|रुपए|रूपये|रुपया|"
     rf"{_ci('rupees')}|{_ci('rupee')}|{_ci('Rs')}\.?|{_ci('INR')}|र[ुू]\.?)"
@@ -46,13 +46,17 @@ _NUM = r"\d+(?:,\d+)*(?:\.\d+)?"
 _START = re.compile(rf"{_NOT_BEFORE_WORD}(?:(?P<pre>{_PRE_CUR}){_H})?(?P<num>{_NUM})")
 _SUFFIX = re.compile(rf"{_H}(?P<suf>{_SUF_CUR}){_NOT_AFTER_WORD}")
 
+# Marathi/Hindi case endings glued to a unit word ("3000 कोटीची", "5 लाखांच्या", "करोड़ों").
+# Matched by lookahead only, so the amount's span still ends at the unit.
+_INFLECT = r"(?:ां|ं|ों|ो)?(?:च्या|ची|चा|चे|ने|ना|ला|त|पर्यंत|पेक्षा|पैकी|मध्ये|ही|च)?"
+
 _UNIT = re.compile(
     rf"(?:{_H}(?:"
     rf"(?P<th>{_ci('thousand')}|ह(?:ज़?|ज़)ार)|"
-    rf"(?P<la>{_ci('lakhs')}|{_ci('lakh')}|{_ci('lacs')}|{_ci('lac')}|लाख)|"
+    rf"(?P<la>{_ci('lakhs')}|{_ci('lakh')}|{_ci('lacs')}|{_ci('lac')}|लाख|लक्ष)|"
     rf"(?P<cr>{_ci('crores')}|{_ci('crore')}|{_ci('cr')}\.?|करो(?:ड़?|ड़)|कोटी)|"
     rf"(?P<ar>{_ci('arabs')}|{_ci('arab')}|अरब|अब्ज)"
-    rf")|(?P<gk>[kK])|(?P<gl>[lL])){_NOT_AFTER_WORD}"
+    rf")|(?P<gk>[kK])|(?P<gl>[lL]))(?:(?={_INFLECT}{_NOT_AFTER_WORD})|{_NOT_AFTER_WORD})"
 )
 
 _MULT = {
@@ -73,7 +77,8 @@ def _valid_group_count(groups: list[str]) -> int:
         if len(last) != 3:
             continue
         western = len(head) <= 3 and all(len(x) == 3 for x in mid)
-        indian = len(head) <= 2 and all(len(x) == 2 for x in mid)
+        # Head may be 3 digits: GRs write ₹102 crore as 102,15,81,000 (not 1,02,15,81,000).
+        indian = len(head) <= 3 and all(len(x) == 2 for x in mid)
         if western or indian:
             return k
     return 1

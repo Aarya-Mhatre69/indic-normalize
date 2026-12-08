@@ -1,0 +1,9 @@
+.venv
+data
+dist
+.hypothesis
+.coverage
+**/__pycache__
+**/node_modules
+web
+.git

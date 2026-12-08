@@ -260,3 +260,51 @@ def test_devanagari_digits_equal_ascii(n):
 
 def test_fractional_result_stays_exact():
     assert parse_indian_amount("1.2345 thousand").value == D("1234.5")
+
+
+# Found on real Maharashtra GRs (2026-12-06): Marathi "लक्ष" = lakh, and "रुपये" before the number.
+@pytest.mark.parametrize(
+    ("text", "surface", "value"),
+    [
+        ("रु. 150.00 लक्ष मंजूर", "रु. 150.00 लक्ष", "15000000"),
+        ("रु. 1,234.56 लक्ष", "रु. 1,234.56 लक्ष", "123456000"),
+        ("रुपये २५,००,०००/- इतका", "रुपये २५,००,०००", "2500000"),
+        ("रुपये ५ कोटी", "रुपये ५ कोटी", "50000000"),
+        ("रु.10,50,000/-", "रु.10,50,000", "1050000"),
+    ],
+)
+def test_gr_marathi_phrasing(text, surface, value):
+    (a,) = find_amounts(text)
+    assert a.text == surface
+    assert a.value == Decimal(value)
+
+
+def test_lakshya_word_is_not_a_unit():
+    # "लक्ष्य" (target) must not be read as लक्ष (lakh).
+    assert find_amounts("रु. 5 लक्ष्य") == [Amount(Decimal(5), "INR", 0, 5, "रु. 5")]
+
+
+@pytest.mark.parametrize(
+    ("text", "surface", "value"),
+    [
+        ("रु.3000 कोटीची शासन हमी", "रु.3000 कोटी", "30000000000"),
+        ("रु.3000 कोटीच्या कर्जास", "रु.3000 कोटी", "30000000000"),
+        ("रु. 5 लाखांच्या मर्यादेत", "रु. 5 लाख", "500000"),
+        ("₹2 कोटींचा निधी", "₹2 कोटी", "20000000"),
+        ("५ करोड़ों रुपये", "५ करोड़", "50000000"),
+        ("रु. 25 लक्षपर्यंत", "रु. 25 लक्ष", "2500000"),
+    ],
+)
+def test_marathi_case_endings_after_unit(text, surface, value):
+    (a,) = find_amounts(text)
+    assert (a.text, a.value) == (surface, Decimal(value))
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [("रु.102,15,81,000/-", "1021581000"), ("रु. 102,15,81,000 /-", "1021581000"),
+     ("₹1,02,15,81,000", "1021581000"), ("Rs 123,45,678", "12345678")],
+)
+def test_indian_grouping_with_three_digit_head(text, value):
+    (a,) = find_amounts(text)
+    assert a.value == Decimal(value)

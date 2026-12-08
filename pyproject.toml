@@ -4,6 +4,16 @@ version = "0.1.0"
 description = "Zero-dependency normalisation for mixed Hindi/Marathi/English text: script detection, numeral conversion, Indian amount parsing (₹1.5 crore)."
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Natural Language :: Hindi",
+    "Natural Language :: Marathi",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
 keywords = ["indic", "hindi", "marathi", "nlp", "normalization", "rupee", "lakh", "crore"]
 authors = [
     { name = "Aarya Mhatre" }
@@ -36,3 +46,6 @@ strict = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
+
+[tool.uv.workspace]
+members = ["service"]

@@ -1,0 +1,328 @@
+{"id": "a001", "text": "HDFC Alert: Rs 4,500.00 debited from A/c XX1234 on 03-Nov at ATM.", "category": "positive_symbol", "amounts": [{"surface": "Rs 4,500.00", "value": "4500.00"}]}
+{"id": "a002", "text": "Your a/c is credited with INR 25,000 on 12/10/2026. Avl bal updated.", "category": "positive_symbol", "amounts": [{"surface": "INR 25,000", "value": "25000"}]}
+{"id": "a003", "text": "Paid ₹349 to Swiggy via UPI. Ref 4021983321.", "category": "positive_symbol", "amounts": [{"surface": "₹349", "value": "349"}]}
+{"id": "a004", "text": "Rs. 1,299 charged on your card ending 8841 at Amazon.", "category": "positive_symbol", "amounts": [{"surface": "Rs. 1,299", "value": "1299"}]}
+{"id": "a005", "text": "Thank you for shopping! Total payable: ₹2,499.50", "category": "positive_symbol", "amounts": [{"surface": "₹2,499.50", "value": "2499.50"}]}
+{"id": "a006", "text": "Electricity bill of ₹1,840 is due on 15th Nov.", "category": "positive_symbol", "amounts": [{"surface": "₹1,840", "value": "1840"}]}
+{"id": "a007", "text": "INR 75,000.00 has been transferred to your savings account.", "category": "positive_symbol", "amounts": [{"surface": "INR 75,000.00", "value": "75000.00"}]}
+{"id": "a008", "text": "Invoice #2044: Consulting fee Rs 12,000 plus GST.", "category": "positive_symbol", "amounts": [{"surface": "Rs 12,000", "value": "12000"}]}
+{"id": "a009", "text": "bhai ₹500 bhej de, kal return kar dunga", "category": "positive_symbol", "amounts": [{"surface": "₹500", "value": "500"}]}
+{"id": "a010", "text": "Rs.250 cashback credited to your wallet.", "category": "positive_symbol", "amounts": [{"surface": "Rs.250", "value": "250"}]}
+{"id": "a011", "text": "Minimum due: Rs 3,215. Pay before 20 Nov to avoid late fee.", "category": "positive_symbol", "amounts": [{"surface": "Rs 3,215", "value": "3215"}]}
+{"id": "a012", "text": "Flat for rent in Pune, rent ₹18,500 per month, deposit ₹60,000.", "category": "positive_symbol", "amounts": [{"surface": "₹18,500", "value": "18500"}, {"surface": "₹60,000", "value": "60000"}]}
+{"id": "a013", "text": "Petrol price hiked by Rs 2 per litre in Delhi.", "category": "positive_symbol", "amounts": [{"surface": "Rs 2", "value": "2"}]}
+{"id": "a014", "text": "Ticket fare: INR 4,230 for 2 passengers.", "category": "positive_symbol", "amounts": [{"surface": "INR 4,230", "value": "4230"}]}
+{"id": "a015", "text": "Aapke account se ₹10,000 nikale gaye hain.", "category": "positive_symbol", "amounts": [{"surface": "₹10,000", "value": "10000"}]}
+{"id": "a016", "text": "Refund of Rs 899 will be processed in 5-7 working days.", "category": "positive_symbol", "amounts": [{"surface": "Rs 899", "value": "899"}]}
+{"id": "a017", "text": "₹99 only! Limited period offer on all subscriptions.", "category": "positive_symbol", "amounts": [{"surface": "₹99", "value": "99"}]}
+{"id": "a018", "text": "UPI Txn of Rs 1,000.75 to merchant successful.", "category": "positive_symbol", "amounts": [{"surface": "Rs 1,000.75", "value": "1000.75"}]}
+{"id": "a019", "text": "EMI of INR 12,450 debited for loan no. LN20931.", "category": "positive_symbol", "amounts": [{"surface": "INR 12,450", "value": "12450"}]}
+{"id": "a020", "text": "आपके खाते से ₹2,000 की निकासी हुई है।", "category": "positive_symbol", "amounts": [{"surface": "₹2,000", "value": "2000"}]}
+{"id": "a021", "text": "रु. 5,500 का बिल जमा किया गया।", "category": "positive_symbol", "amounts": [{"surface": "रु. 5,500", "value": "5500"}]}
+{"id": "a022", "text": "खाते में रु 750 जमा हुए।", "category": "positive_symbol", "amounts": [{"surface": "रु 750", "value": "750"}]}
+{"id": "a023", "text": "तुमच्या खात्यात ₹3,000 जमा झाले आहेत.", "category": "positive_symbol", "amounts": [{"surface": "₹3,000", "value": "3000"}]}
+{"id": "a024", "text": "Dear customer, INR 9,999 deducted towards annual premium.", "category": "positive_symbol", "amounts": [{"surface": "INR 9,999", "value": "9999"}]}
+{"id": "a025", "text": "Salary credited: Rs 52,300 on 01-Nov. Bal: Rs 61,250.", "category": "positive_symbol", "amounts": [{"surface": "Rs 52,300", "value": "52300"}, {"surface": "Rs 61,250", "value": "61250"}]}
+{"id": "a026", "text": "Cab fare was ₹ 480 only, driver asked for more.", "category": "positive_symbol", "amounts": [{"surface": "₹ 480", "value": "480"}]}
+{"id": "a027", "text": "Rs 15 convenience fee applies per transaction.", "category": "positive_symbol", "amounts": [{"surface": "Rs 15", "value": "15"}]}
+{"id": "a028", "text": "Monthly maintenance is Rs. 2,750 payable by the 5th.", "category": "positive_symbol", "amounts": [{"surface": "Rs. 2,750", "value": "2750"}]}
+{"id": "a029", "text": "Won ₹50,000 in the quiz! Congrats team.", "category": "positive_symbol", "amounts": [{"surface": "₹50,000", "value": "50000"}]}
+{"id": "a030", "text": "Hotel booking confirmed. Amount paid INR 6,800 incl. taxes.", "category": "positive_symbol", "amounts": [{"surface": "INR 6,800", "value": "6800"}]}
+{"id": "a031", "text": "Tera bill sirf Rs 320 aaya hai yaar.", "category": "positive_symbol", "amounts": [{"surface": "Rs 320", "value": "320"}]}
+{"id": "a032", "text": "Cheque of ₹1,25,000 deposited, will clear in 2 days.", "category": "positive_symbol", "amounts": [{"surface": "₹1,25,000", "value": "125000"}]}
+{"id": "a033", "text": "Fine of Rs 500 imposed for riding without helmet.", "category": "positive_symbol", "amounts": [{"surface": "Rs 500", "value": "500"}]}
+{"id": "a034", "text": "Gold ring priced at ₹38,999 on sale.", "category": "positive_symbol", "amounts": [{"surface": "₹38,999", "value": "38999"}]}
+{"id": "a035", "text": "NEFT of Rs 20,000 to Ramesh K. credited successfully.", "category": "positive_symbol", "amounts": [{"surface": "Rs 20,000", "value": "20000"}]}
+{"id": "a036", "text": "Wallet balance low: ₹45. Recharge now.", "category": "positive_symbol", "amounts": [{"surface": "₹45", "value": "45"}]}
+{"id": "a037", "text": "Tuition fee for term 2 is Rs 8,500; library fee Rs 300.", "category": "positive_symbol", "amounts": [{"surface": "Rs 8,500", "value": "8500"}, {"surface": "Rs 300", "value": "300"}]}
+{"id": "a038", "text": "मला ₹150 परत द्या रे.", "category": "positive_symbol", "amounts": [{"surface": "₹150", "value": "150"}]}
+{"id": "a039", "text": "Ola ride ₹212 | Tip ₹20 | Total ₹232", "category": "positive_symbol", "amounts": [{"surface": "₹212", "value": "212"}, {"surface": "₹20", "value": "20"}, {"surface": "₹232", "value": "232"}]}
+{"id": "a040", "text": "IMPS INR 5,000 received from AMIT S on 02-11-2026.", "category": "positive_symbol", "amounts": [{"surface": "INR 5,000", "value": "5000"}]}
+{"id": "a041", "text": "2BHK flat in Andheri priced at Rs 1.5 crore.", "category": "positive_unit_word", "amounts": [{"surface": "Rs 1.5 crore", "value": "15000000"}]}
+{"id": "a042", "text": "Govt sanctions ₹2,500 crore for highway project.", "category": "positive_unit_word", "amounts": [{"surface": "₹2,500 crore", "value": "25000000000"}]}
+{"id": "a043", "text": "Home loan of 50 lakh approved at 8.5% interest.", "category": "positive_unit_word", "amounts": [{"surface": "50 lakh", "value": "5000000"}]}
+{"id": "a044", "text": "Car loan up to Rs 8 lakh available.", "category": "positive_unit_word", "amounts": [{"surface": "Rs 8 lakh", "value": "800000"}]}
+{"id": "a045", "text": "Annual package of ₹12 lakh offered to campus hires.", "category": "positive_unit_word", "amounts": [{"surface": "₹12 lakh", "value": "1200000"}]}
+{"id": "a046", "text": "Startup raises Rs 40 crore in Series A funding.", "category": "positive_unit_word", "amounts": [{"surface": "Rs 40 crore", "value": "400000000"}]}
+{"id": "a047", "text": "Plot for sale, expected price 75 lakhs, negotiable.", "category": "positive_unit_word", "amounts": [{"surface": "75 lakhs", "value": "7500000"}]}
+{"id": "a048", "text": "Company turnover crossed Rs 3 arab last year.", "category": "positive_unit_word", "amounts": [{"surface": "Rs 3 arab", "value": "3000000000"}]}
+{"id": "a049", "text": "Penalty of 5 thousand rupees was levied.", "category": "positive_unit_word", "amounts": [{"surface": "5 thousand", "value": "5000"}]}
+{"id": "a050", "text": "Scholarship worth INR 2 lakh per year for toppers.", "category": "positive_unit_word", "amounts": [{"surface": "INR 2 lakh", "value": "200000"}]}
+{"id": "a051", "text": "Sensex firms gain; FII bought stocks worth Rs 4,200 crore.", "category": "positive_unit_word", "amounts": [{"surface": "Rs 4,200 crore", "value": "42000000000"}]}
+{"id": "a052", "text": "Villa in Goa listed at ₹3.75 crore.", "category": "positive_unit_word", "amounts": [{"surface": "₹3.75 crore", "value": "37500000"}]}
+{"id": "a053", "text": "Bhai, Rs 10 lakh ka loan chahiye ghar ke liye.", "category": "positive_unit_word", "amounts": [{"surface": "Rs 10 lakh", "value": "1000000"}]}
+{"id": "a054", "text": "Flat ka rate 85 lakh hai, thoda negotiate karenge.", "category": "positive_unit_word", "amounts": [{"surface": "85 lakh", "value": "8500000"}]}
+{"id": "a055", "text": "Is project ka budget 20 crore hai.", "category": "positive_unit_word", "amounts": [{"surface": "20 crore", "value": "200000000"}]}
+{"id": "a056", "text": "Monthly rent is 25 thousand only.", "category": "positive_unit_word", "amounts": [{"surface": "25 thousand", "value": "25000"}]}
+{"id": "a057", "text": "Farmers get ₹6 thousand yearly under the scheme.", "category": "positive_unit_word", "amounts": [{"surface": "₹6 thousand", "value": "6000"}]}
+{"id": "a058", "text": "Defence deal valued at Rs 1.8 lacs per unit.", "category": "positive_unit_word", "amounts": [{"surface": "Rs 1.8 lacs", "value": "180000"}]}
+{"id": "a059", "text": "Reserve price fixed at 3 lac for the auction.", "category": "positive_unit_word", "amounts": [{"surface": "3 lac", "value": "300000"}]}
+{"id": "a060", "text": "Total cost 12.5 lakh including registration.", "category": "positive_unit_word", "amounts": [{"surface": "12.5 lakh", "value": "1250000"}]}
+{"id": "a061", "text": "सरकार ने 5 करोड़ रुपये की मदद की घोषणा की।", "category": "positive_unit_word", "amounts": [{"surface": "5 करोड़ रुपये", "value": "50000000"}]}
+{"id": "a062", "text": "उसने 3 लाख रुपये का कर्ज लिया है।", "category": "positive_unit_word", "amounts": [{"surface": "3 लाख रुपये", "value": "300000"}]}
+{"id": "a063", "text": "इस फ्लैट की कीमत 45 लाख है।", "category": "positive_unit_word", "amounts": [{"surface": "45 लाख", "value": "4500000"}]}
+{"id": "a064", "text": "कंपनी का मुनाफा ₹120 करोड़ रहा।", "category": "positive_unit_word", "amounts": [{"surface": "₹120 करोड़", "value": "1200000000"}]}
+{"id": "a065", "text": "किसानों को 2 हजार रुपये दिए जाएंगे।", "category": "positive_unit_word", "amounts": [{"surface": "2 हजार रुपये", "value": "2000"}]}
+{"id": "a066", "text": "कर्मचारियों का बोनस 15 हज़ार रुपये तय हुआ।", "category": "positive_unit_word", "amounts": [{"surface": "15 हज़ार रुपये", "value": "15000"}]}
+{"id": "a067", "text": "देश का कुल कर्ज 2 अरब रुपये पहुंचा।", "category": "positive_unit_word", "amounts": [{"surface": "2 अरब रुपये", "value": "2000000000"}]}
+{"id": "a068", "text": "टेंडर की राशि 7.5 करोड रुपये है।", "category": "positive_unit_word", "amounts": [{"surface": "7.5 करोड रुपये", "value": "75000000"}]}
+{"id": "a069", "text": "घर बांधण्यासाठी 12 लाख रुपये लागतील.", "category": "positive_unit_word", "amounts": [{"surface": "12 लाख रुपये", "value": "1200000"}]}
+{"id": "a070", "text": "राज्य सरकारने 300 कोटी रुपयांचा निधी मंजूर केला.", "category": "positive_unit_word", "amounts": [{"surface": "300 कोटी", "value": "3000000000"}]}
+{"id": "a071", "text": "या प्रकल्पाची किंमत 2.5 कोटी रुपये आहे.", "category": "positive_unit_word", "amounts": [{"surface": "2.5 कोटी रुपये", "value": "25000000"}]}
+{"id": "a072", "text": "शेतकऱ्यांना 10 हजार रुपये मिळतील.", "category": "positive_unit_word", "amounts": [{"surface": "10 हजार रुपये", "value": "10000"}]}
+{"id": "a073", "text": "कंपनीची उलाढाल 5 अब्ज रुपये झाली.", "category": "positive_unit_word", "amounts": [{"surface": "5 अब्ज रुपये", "value": "5000000000"}]}
+{"id": "a074", "text": "त्याने 4 लाख रुपये खर्च केले.", "category": "positive_unit_word", "amounts": [{"surface": "4 लाख रुपये", "value": "400000"}]}
+{"id": "a075", "text": "ग्रामपंचायतीला 25 लाख रुपये मिळाले.", "category": "positive_unit_word", "amounts": [{"surface": "25 लाख रुपये", "value": "2500000"}]}
+{"id": "a076", "text": "Municipal corp approves Rs 90 crore for drainage works in Nagpur.", "category": "positive_unit_word", "amounts": [{"surface": "Rs 90 crore", "value": "900000000"}]}
+{"id": "a077", "text": "Salary hike: from ₹6 lakh to ₹9 lakh per annum.", "category": "positive_unit_word", "amounts": [{"surface": "₹6 lakh", "value": "600000"}, {"surface": "₹9 lakh", "value": "900000"}]}
+{"id": "a078", "text": "Loan sanctioned: 18 lakhs @ 9% for 15 years.", "category": "positive_unit_word", "amounts": [{"surface": "18 lakhs", "value": "1800000"}]}
+{"id": "a079", "text": "Tender value INR 14 crores, bids open till 30 Nov.", "category": "positive_unit_word", "amounts": [{"surface": "INR 14 crores", "value": "140000000"}]}
+{"id": "a080", "text": "Budget kam hai, sirf 7 lakh tak jaa sakte hain.", "category": "positive_unit_word", "amounts": [{"surface": "7 lakh", "value": "700000"}]}
+{"id": "a081", "text": "Ye bungalow 6 crore ka hai, bahut mehnga.", "category": "positive_unit_word", "amounts": [{"surface": "6 crore", "value": "60000000"}]}
+{"id": "a082", "text": "Advance mein 40 thousand diya, baaki baad mein.", "category": "positive_unit_word", "amounts": [{"surface": "40 thousand", "value": "40000"}]}
+{"id": "a083", "text": "Wedding budget rakha hai 15 lakh, catering alag.", "category": "positive_unit_word", "amounts": [{"surface": "15 lakh", "value": "1500000"}]}
+{"id": "a084", "text": "Biggest ever deal: ₹2 arab investment pledged in the state.", "category": "positive_unit_word", "amounts": [{"surface": "₹2 arab", "value": "2000000000"}]}
+{"id": "a085", "text": "खाते से ₹१५,००० निकाले गए।", "category": "positive_devanagari_digits", "amounts": [{"surface": "₹१५,०००", "value": "15000"}]}
+{"id": "a086", "text": "कीमत १२ लाख रुपये है।", "category": "positive_devanagari_digits", "amounts": [{"surface": "१२ लाख रुपये", "value": "1200000"}]}
+{"id": "a087", "text": "बिल की राशि ५०० रुपये है।", "category": "positive_devanagari_digits", "amounts": [{"surface": "५०० रुपये", "value": "500"}]}
+{"id": "a088", "text": "सरकारने ५ कोटी रुपये अनुदान दिले.", "category": "positive_devanagari_digits", "amounts": [{"surface": "५ कोटी रुपये", "value": "50000000"}]}
+{"id": "a089", "text": "भाडे रु. ८,५०० दरमहा आहे.", "category": "positive_devanagari_digits", "amounts": [{"surface": "रु. ८,५००", "value": "8500"}]}
+{"id": "a090", "text": "कंपनीने ₹२५० करोड़ का निवेश किया।", "category": "positive_devanagari_digits", "amounts": [{"surface": "₹२५० करोड़", "value": "2500000000"}]}
+{"id": "a091", "text": "किसान को ३ हजार रुपये मिले।", "category": "positive_devanagari_digits", "amounts": [{"surface": "३ हजार रुपये", "value": "3000"}]}
+{"id": "a092", "text": "फ्लॅटची किंमत ७५ लाख आहे.", "category": "positive_devanagari_digits", "amounts": [{"surface": "७५ लाख", "value": "7500000"}]}
+{"id": "a093", "text": "शुल्क ₹१,२०० जमा करें।", "category": "positive_devanagari_digits", "amounts": [{"surface": "₹१,२००", "value": "1200"}]}
+{"id": "a094", "text": "राशि रु १०००० जमा करवाई गई।", "category": "positive_devanagari_digits", "amounts": [{"surface": "रु १००००", "value": "10000"}]}
+{"id": "a095", "text": "टेंडर ४.५ करोड़ रुपये का है।", "category": "positive_devanagari_digits", "amounts": [{"surface": "४.५ करोड़ रुपये", "value": "45000000"}]}
+{"id": "a096", "text": "या प्रकल्पासाठी १०० कोटी रुपये मंजूर.", "category": "positive_devanagari_digits", "amounts": [{"surface": "१०० कोटी रुपये", "value": "1000000000"}]}
+{"id": "a097", "text": "जुर्माना २,००० रुपये लगाया गया।", "category": "positive_devanagari_digits", "amounts": [{"surface": "२,००० रुपये", "value": "2000"}]}
+{"id": "a098", "text": "मेरी तनख्वाह ४५ हजार रुपये है।", "category": "positive_devanagari_digits", "amounts": [{"surface": "४५ हजार रुपये", "value": "45000"}]}
+{"id": "a099", "text": "लोन ₹८ लाख तक मिलेगा।", "category": "positive_devanagari_digits", "amounts": [{"surface": "₹८ लाख", "value": "800000"}]}
+{"id": "a100", "text": "भरपाई म्हणून ₹७५,००० मिळाले.", "category": "positive_devanagari_digits", "amounts": [{"surface": "₹७५,०००", "value": "75000"}]}
+{"id": "a101", "text": "ब्याज ₹३,२५० प्रति माह।", "category": "positive_devanagari_digits", "amounts": [{"surface": "₹३,२५०", "value": "3250"}]}
+{"id": "a102", "text": "उलाढाल २ अब्ज रुपये झाली.", "category": "positive_devanagari_digits", "amounts": [{"surface": "२ अब्ज रुपये", "value": "2000000000"}]}
+{"id": "a103", "text": "देश का घाटा ३ अरब रुपये रहा।", "category": "positive_devanagari_digits", "amounts": [{"surface": "३ अरब रुपये", "value": "3000000000"}]}
+{"id": "a104", "text": "गाडीची किंमत ₹६.५ लाख आहे.", "category": "positive_devanagari_digits", "amounts": [{"surface": "₹६.५ लाख", "value": "650000"}]}
+{"id": "a105", "text": "Total ₹१२,५०० paid via UPI.", "category": "positive_devanagari_digits", "amounts": [{"surface": "₹१२,५००", "value": "12500"}]}
+{"id": "a106", "text": "खर्च रु. ९९९ आला।", "category": "positive_devanagari_digits", "amounts": [{"surface": "रु. ९९९", "value": "999"}]}
+{"id": "a107", "text": "जमीन ३५ लाख में बिकी।", "category": "positive_devanagari_digits", "amounts": [{"surface": "३५ लाख", "value": "3500000"}]}
+{"id": "a108", "text": "वीज बिल १,८४० रुपये आया।", "category": "positive_devanagari_digits", "amounts": [{"surface": "१,८४० रुपये", "value": "1840"}]}
+{"id": "a109", "text": "पगार २५ हजार रुपये दरमहा.", "category": "positive_devanagari_digits", "amounts": [{"surface": "२५ हजार रुपये", "value": "25000"}]}
+{"id": "a110", "text": "निधी ₹१.२५ कोटी मंजूर झाला.", "category": "positive_devanagari_digits", "amounts": [{"surface": "₹१.२५ कोटी", "value": "12500000"}]}
+{"id": "a111", "text": "इनाम ₹५१,००० घोषित हुआ।", "category": "positive_devanagari_digits", "amounts": [{"surface": "₹५१,०००", "value": "51000"}]}
+{"id": "a112", "text": "दंड ५०० रुपये भरावा लागेल.", "category": "positive_devanagari_digits", "amounts": [{"surface": "५०० रुपये", "value": "500"}]}
+{"id": "a113", "text": "खाते में १,५०,००० रुपये जमा।", "category": "positive_devanagari_digits", "amounts": [{"surface": "१,५०,००० रुपये", "value": "150000"}]}
+{"id": "a114", "text": "किराया ₹१२,००० हर महीने।", "category": "positive_devanagari_digits", "amounts": [{"surface": "₹१२,०००", "value": "12000"}]}
+{"id": "a115", "text": "कंपनी ने ६ करोड़ रुपये जुटाए।", "category": "positive_devanagari_digits", "amounts": [{"surface": "६ करोड़ रुपये", "value": "60000000"}]}
+{"id": "a116", "text": "बजेट ₹९ लाख ठेवले आहे.", "category": "positive_devanagari_digits", "amounts": [{"surface": "₹९ लाख", "value": "900000"}]}
+{"id": "a117", "text": "मदत ₹२०,००० खात्यात जमा.", "category": "positive_devanagari_digits", "amounts": [{"surface": "₹२०,०००", "value": "20000"}]}
+{"id": "a118", "text": "Fees रु. ४,५०० due, कृपया भरा।", "category": "positive_devanagari_digits", "amounts": [{"surface": "रु. ४,५००", "value": "4500"}]}
+{"id": "a119", "text": "सोन्याचा भाव ₹६१,७५० झाला.", "category": "positive_devanagari_digits", "amounts": [{"surface": "₹६१,७५०", "value": "61750"}]}
+{"id": "a120", "text": "Plot cost ₹1,50,000 only.", "category": "positive_grouping", "amounts": [{"surface": "₹1,50,000", "value": "150000"}]}
+{"id": "a121", "text": "Received Rs 150,000 from client.", "category": "positive_grouping", "amounts": [{"surface": "Rs 150,000", "value": "150000"}]}
+{"id": "a122", "text": "Amount: INR 12,34,567 transferred.", "category": "positive_grouping", "amounts": [{"surface": "INR 12,34,567", "value": "1234567"}]}
+{"id": "a123", "text": "Amount: INR 1,234,567 transferred.", "category": "positive_grouping", "amounts": [{"surface": "INR 1,234,567", "value": "1234567"}]}
+{"id": "a124", "text": "Car priced at Rs 7,85,000 ex-showroom.", "category": "positive_grouping", "amounts": [{"surface": "Rs 7,85,000", "value": "785000"}]}
+{"id": "a125", "text": "Invoice total: Rs 1,23,456.78", "category": "positive_grouping", "amounts": [{"surface": "Rs 1,23,456.78", "value": "123456.78"}]}
+{"id": "a126", "text": "Fund balance ₹10,00,000 as on 31 Oct.", "category": "positive_grouping", "amounts": [{"surface": "₹10,00,000", "value": "1000000"}]}
+{"id": "a127", "text": "Fund balance ₹1,000,000 as on 31 Oct.", "category": "positive_grouping", "amounts": [{"surface": "₹1,000,000", "value": "1000000"}]}
+{"id": "a128", "text": "Deposit of ₹5,00,000 matures in 2028.", "category": "positive_grouping", "amounts": [{"surface": "₹5,00,000", "value": "500000"}]}
+{"id": "a129", "text": "Paid Rs 2,50,000 as down payment.", "category": "positive_grouping", "amounts": [{"surface": "Rs 2,50,000", "value": "250000"}]}
+{"id": "a130", "text": "Insurance cover INR 5,000,000 for family.", "category": "positive_grouping", "amounts": [{"surface": "INR 5,000,000", "value": "5000000"}]}
+{"id": "a131", "text": "Sale deed value ₹45,50,000 registered.", "category": "positive_grouping", "amounts": [{"surface": "₹45,50,000", "value": "4550000"}]}
+{"id": "a132", "text": "Credit limit Rs 3,00,000 enhanced.", "category": "positive_grouping", "amounts": [{"surface": "Rs 3,00,000", "value": "300000"}]}
+{"id": "a133", "text": "Salary Rs 85,000 credited.", "category": "positive_grouping", "amounts": [{"surface": "Rs 85,000", "value": "85000"}]}
+{"id": "a134", "text": "Property tax due: ₹12,345.", "category": "positive_grouping", "amounts": [{"surface": "₹12,345", "value": "12345"}]}
+{"id": "a135", "text": "Withdrawal of Rs 20,00,000 flagged for review.", "category": "positive_grouping", "amounts": [{"surface": "Rs 20,00,000", "value": "2000000"}]}
+{"id": "a136", "text": "Jackpot of ₹1,00,00,000 won by a tailor.", "category": "positive_grouping", "amounts": [{"surface": "₹1,00,00,000", "value": "10000000"}]}
+{"id": "a137", "text": "Jackpot of INR 10,000,000 announced.", "category": "positive_grouping", "amounts": [{"surface": "INR 10,000,000", "value": "10000000"}]}
+{"id": "a138", "text": "Rs 99,999 is the cap for cash donations.", "category": "positive_grouping", "amounts": [{"surface": "Rs 99,999", "value": "99999"}]}
+{"id": "a139", "text": "Medical bill ₹2,35,800 settled by insurer.", "category": "positive_grouping", "amounts": [{"surface": "₹2,35,800", "value": "235800"}]}
+{"id": "a140", "text": "Land compensation Rs 62,50,000 paid to owners.", "category": "positive_grouping", "amounts": [{"surface": "Rs 62,50,000", "value": "6250000"}]}
+{"id": "a141", "text": "Bhai ₹1,50,000 ka phone liya hai kya?", "category": "positive_grouping", "amounts": [{"surface": "₹1,50,000", "value": "150000"}]}
+{"id": "a142", "text": "Mera bonus Rs 40,000 aaya hai.", "category": "positive_grouping", "amounts": [{"surface": "Rs 40,000", "value": "40000"}]}
+{"id": "a143", "text": "खाते में ₹1,75,000 जमा हुए।", "category": "positive_grouping", "amounts": [{"surface": "₹1,75,000", "value": "175000"}]}
+{"id": "a144", "text": "गाड़ी की कीमत Rs 9,50,000 है।", "category": "positive_grouping", "amounts": [{"surface": "Rs 9,50,000", "value": "950000"}]}
+{"id": "a145", "text": "भरपाई ₹3,00,000 दी गई।", "category": "positive_grouping", "amounts": [{"surface": "₹3,00,000", "value": "300000"}]}
+{"id": "a146", "text": "या घराची किंमत ₹85,00,000 आहे.", "category": "positive_grouping", "amounts": [{"surface": "₹85,00,000", "value": "8500000"}]}
+{"id": "a147", "text": "Maturity value INR 11,26,432.50 payable.", "category": "positive_grouping", "amounts": [{"surface": "INR 11,26,432.50", "value": "1126432.50"}]}
+{"id": "a148", "text": "Maturity value INR 1,126,432.50 payable.", "category": "positive_grouping", "amounts": [{"surface": "INR 1,126,432.50", "value": "1126432.50"}]}
+{"id": "a149", "text": "Award money Rs 2,00,000 to each winner.", "category": "positive_grouping", "amounts": [{"surface": "Rs 2,00,000", "value": "200000"}]}
+{"id": "a150", "text": "Shortfall of Rs 4,567 noted in the audit.", "category": "positive_grouping", "amounts": [{"surface": "Rs 4,567", "value": "4567"}]}
+{"id": "a151", "text": "Rs 12,00,00,000 sanctioned for the bridge.", "category": "positive_grouping", "amounts": [{"surface": "Rs 12,00,00,000", "value": "120000000"}]}
+{"id": "a152", "text": "Gift of ₹51,000 on shagun.", "category": "positive_grouping", "amounts": [{"surface": "₹51,000", "value": "51000"}]}
+{"id": "a153", "text": "Loan outstanding: ₹6,43,210.", "category": "positive_grouping", "amounts": [{"surface": "₹6,43,210", "value": "643210"}]}
+{"id": "a154", "text": "Tuition Rs 1,20,000 per annum.", "category": "positive_grouping", "amounts": [{"surface": "Rs 1,20,000", "value": "120000"}]}
+{"id": "a155", "text": "Rs 15000 credited to your account.", "category": "positive_grouping", "amounts": [{"surface": "Rs 15000", "value": "15000"}]}
+{"id": "a156", "text": "₹250000 sent to vendor.", "category": "positive_grouping", "amounts": [{"surface": "₹250000", "value": "250000"}]}
+{"id": "a157", "text": "INR 1500000.50 settled.", "category": "positive_grouping", "amounts": [{"surface": "INR 1500000.50", "value": "1500000.50"}]}
+{"id": "a158", "text": "1,50,000 रुपये का चेक बाउंस हुआ।", "category": "positive_grouping", "amounts": [{"surface": "1,50,000 रुपये", "value": "150000"}]}
+{"id": "a159", "text": "Need 2L for the down payment.", "category": "positive_shorthand", "amounts": [{"surface": "2L", "value": "200000"}]}
+{"id": "a160", "text": "Flat is 1.5Cr, too expensive.", "category": "positive_shorthand", "amounts": [{"surface": "1.5Cr", "value": "15000000"}]}
+{"id": "a161", "text": "Sent him 5k yesterday.", "category": "positive_shorthand", "amounts": [{"surface": "5k", "value": "5000"}]}
+{"id": "a162", "text": "Package: 12L PA for freshers.", "category": "positive_shorthand", "amounts": [{"surface": "12L", "value": "1200000"}]}
+{"id": "a163", "text": "Land deal closed at 3Cr.", "category": "positive_shorthand", "amounts": [{"surface": "3Cr", "value": "30000000"}]}
+{"id": "a164", "text": "Phone costs 25k on Amazon.", "category": "positive_shorthand", "amounts": [{"surface": "25k", "value": "25000"}]}
+{"id": "a165", "text": "Budget 80k max.", "category": "positive_shorthand", "amounts": [{"surface": "80k", "value": "80000"}]}
+{"id": "a166", "text": "Looking for 2BHK under 75L in Pune.", "category": "positive_shorthand", "amounts": [{"surface": "75L", "value": "7500000"}]}
+{"id": "a167", "text": "Startup valued at 100Cr after the round.", "category": "positive_shorthand", "amounts": [{"surface": "100Cr", "value": "1000000000"}]}
+{"id": "a168", "text": "Rent is 18k, deposit 1L.", "category": "positive_shorthand", "amounts": [{"surface": "18k", "value": "18000"}, {"surface": "1L", "value": "100000"}]}
+{"id": "a169", "text": "Laptop under 60K please.", "category": "positive_shorthand", "amounts": [{"surface": "60K", "value": "60000"}]}
+{"id": "a170", "text": "Ctc 8.5L, hike 15% expected.", "category": "positive_shorthand", "amounts": [{"surface": "8.5L", "value": "850000"}]}
+{"id": "a171", "text": "Bonus mila 50k, party pakki!", "category": "positive_shorthand", "amounts": [{"surface": "50k", "value": "50000"}]}
+{"id": "a172", "text": "Plot 45L negotiable, call owner.", "category": "positive_shorthand", "amounts": [{"surface": "45L", "value": "4500000"}]}
+{"id": "a173", "text": "Bike ki EMI 4.5k hai monthly.", "category": "positive_shorthand", "amounts": [{"surface": "4.5k", "value": "4500"}]}
+{"id": "a174", "text": "Revenue touched 12Cr this quarter.", "category": "positive_shorthand", "amounts": [{"surface": "12Cr", "value": "120000000"}]}
+{"id": "a175", "text": "Gold chain 1.2L ka hai.", "category": "positive_shorthand", "amounts": [{"surface": "1.2L", "value": "120000"}]}
+{"id": "a176", "text": "Fee is 35k per semester.", "category": "positive_shorthand", "amounts": [{"surface": "35k", "value": "35000"}]}
+{"id": "a177", "text": "Sold the old car for 2.25L.", "category": "positive_shorthand", "amounts": [{"surface": "2.25L", "value": "225000"}]}
+{"id": "a178", "text": "tickets 3k each lol", "category": "positive_shorthand", "amounts": [{"surface": "3k", "value": "3000"}]}
+{"id": "a179", "text": "Villa listing: 4.2Cr, 4 bed, sea view.", "category": "positive_shorthand", "amounts": [{"surface": "4.2Cr", "value": "42000000"}]}
+{"id": "a180", "text": "Pay 500k as advance?", "category": "positive_shorthand", "amounts": [{"surface": "500k", "value": "500000"}]}
+{"id": "a181", "text": "Salary 1.2Cr package for the CEO.", "category": "positive_shorthand", "amounts": [{"surface": "1.2Cr", "value": "12000000"}]}
+{"id": "a182", "text": "मुझे 2L चाहिए अर्जेंट।", "category": "positive_shorthand", "amounts": [{"surface": "2L", "value": "200000"}]}
+{"id": "a183", "text": "घर की कीमत 80L है।", "category": "positive_shorthand", "amounts": [{"surface": "80L", "value": "8000000"}]}
+{"id": "a184", "text": "त्याने 10k दिले.", "category": "positive_shorthand", "amounts": [{"surface": "10k", "value": "10000"}]}
+{"id": "a185", "text": "Spent 7k on groceries this month.", "category": "positive_shorthand", "amounts": [{"surface": "7k", "value": "7000"}]}
+{"id": "a186", "text": "Offer letter says 14L fixed plus 2L variable.", "category": "positive_shorthand", "amounts": [{"surface": "14L", "value": "1400000"}, {"surface": "2L", "value": "200000"}]}
+{"id": "a187", "text": "Flat 2.75Cr, parking extra 5L.", "category": "positive_shorthand", "amounts": [{"surface": "2.75Cr", "value": "27500000"}, {"surface": "5L", "value": "500000"}]}
+{"id": "a188", "text": "Gift kar diya 11k shagun.", "category": "positive_shorthand", "amounts": [{"surface": "11k", "value": "11000"}]}
+{"id": "a189", "text": "Total raise: 6Cr in seed.", "category": "positive_shorthand", "amounts": [{"surface": "6Cr", "value": "60000000"}]}
+{"id": "a190", "text": "Camera 1.1L only!", "category": "positive_shorthand", "amounts": [{"surface": "1.1L", "value": "110000"}]}
+{"id": "a191", "text": "Rs 5,000 debited; avl bal Rs 42,350.", "category": "multi_amount", "amounts": [{"surface": "Rs 5,000", "value": "5000"}, {"surface": "Rs 42,350", "value": "42350"}]}
+{"id": "a192", "text": "Loan of Rs 10 lakh at EMI of Rs 21,500 per month.", "category": "multi_amount", "amounts": [{"surface": "Rs 10 lakh", "value": "1000000"}, {"surface": "Rs 21,500", "value": "21500"}]}
+{"id": "a193", "text": "Price cut from ₹1.8 crore to ₹1.65 crore.", "category": "multi_amount", "amounts": [{"surface": "₹1.8 crore", "value": "18000000"}, {"surface": "₹1.65 crore", "value": "16500000"}]}
+{"id": "a194", "text": "Rent ₹25,000 and deposit ₹1,50,000.", "category": "multi_amount", "amounts": [{"surface": "₹25,000", "value": "25000"}, {"surface": "₹1,50,000", "value": "150000"}]}
+{"id": "a195", "text": "Revenue 450 crore, profit 38 crore this year.", "category": "multi_amount", "amounts": [{"surface": "450 crore", "value": "4500000000"}, {"surface": "38 crore", "value": "380000000"}]}
+{"id": "a196", "text": "Budget 40 lakh, but seller wants 52 lakh.", "category": "multi_amount", "amounts": [{"surface": "40 lakh", "value": "4000000"}, {"surface": "52 lakh", "value": "5200000"}]}
+{"id": "a197", "text": "Subtotal ₹1,200, GST ₹216, Total ₹1,416.", "category": "multi_amount", "amounts": [{"surface": "₹1,200", "value": "1200"}, {"surface": "₹216", "value": "216"}, {"surface": "₹1,416", "value": "1416"}]}
+{"id": "a198", "text": "Paid 5k advance and 20k on delivery.", "category": "multi_amount", "amounts": [{"surface": "5k", "value": "5000"}, {"surface": "20k", "value": "20000"}]}
+{"id": "a199", "text": "सैलरी 45 हजार रुपये और बोनस 1 लाख रुपये मिला।", "category": "multi_amount", "amounts": [{"surface": "45 हजार रुपये", "value": "45000"}, {"surface": "1 लाख रुपये", "value": "100000"}]}
+{"id": "a200", "text": "किराया ₹12,000 और जमा ₹60,000 है।", "category": "multi_amount", "amounts": [{"surface": "₹12,000", "value": "12000"}, {"surface": "₹60,000", "value": "60000"}]}
+{"id": "a201", "text": "प्रकल्पाची किंमत 5 कोटी रुपये, अनुदान 2 कोटी रुपये.", "category": "multi_amount", "amounts": [{"surface": "5 कोटी रुपये", "value": "50000000"}, {"surface": "2 कोटी रुपये", "value": "20000000"}]}
+{"id": "a202", "text": "शुल्क ₹५०० आणि दंड ₹१,०००.", "category": "multi_amount", "amounts": [{"surface": "₹५००", "value": "500"}, {"surface": "₹१,०००", "value": "1000"}]}
+{"id": "a203", "text": "Offer: Rs 99 for first month, then Rs 299 monthly.", "category": "multi_amount", "amounts": [{"surface": "Rs 99", "value": "99"}, {"surface": "Rs 299", "value": "299"}]}
+{"id": "a204", "text": "Fund AUM rose from Rs 12 crore to Rs 19 crore.", "category": "multi_amount", "amounts": [{"surface": "Rs 12 crore", "value": "120000000"}, {"surface": "Rs 19 crore", "value": "190000000"}]}
+{"id": "a205", "text": "Transferred INR 15,000 to A and INR 7,500 to B.", "category": "multi_amount", "amounts": [{"surface": "INR 15,000", "value": "15000"}, {"surface": "INR 7,500", "value": "7500"}]}
+{"id": "a206", "text": "Flat 85 lakh hai, registry 5 lakh alag se.", "category": "multi_amount", "amounts": [{"surface": "85 lakh", "value": "8500000"}, {"surface": "5 lakh", "value": "500000"}]}
+{"id": "a207", "text": "Kitna diya? 2k ya 3k?", "category": "multi_amount", "amounts": [{"surface": "2k", "value": "2000"}, {"surface": "3k", "value": "3000"}]}
+{"id": "a208", "text": "Cashback of Rs 50 on orders above Rs 499.", "category": "multi_amount", "amounts": [{"surface": "Rs 50", "value": "50"}, {"surface": "Rs 499", "value": "499"}]}
+{"id": "a209", "text": "Penalty ₹500 per day, max ₹25,000.", "category": "multi_amount", "amounts": [{"surface": "₹500", "value": "500"}, {"surface": "₹25,000", "value": "25000"}]}
+{"id": "a210", "text": "Debit Rs 1,200; Credit Rs 3,400; Fee Rs 10.", "category": "multi_amount", "amounts": [{"surface": "Rs 1,200", "value": "1200"}, {"surface": "Rs 3,400", "value": "3400"}, {"surface": "Rs 10", "value": "10"}]}
+{"id": "a211", "text": "CTC 18 lakh, in-hand ₹1,25,000 per month.", "category": "multi_amount", "amounts": [{"surface": "18 lakh", "value": "1800000"}, {"surface": "₹1,25,000", "value": "125000"}]}
+{"id": "a212", "text": "Govt releases Rs 200 crore for flood relief and Rs 50 crore for crops.", "category": "multi_amount", "amounts": [{"surface": "Rs 200 crore", "value": "2000000000"}, {"surface": "Rs 50 crore", "value": "500000000"}]}
+{"id": "a213", "text": "कीमत 30 लाख, रजिस्ट्री 2 लाख और टैक्स ₹15,000।", "category": "multi_amount", "amounts": [{"surface": "30 लाख", "value": "3000000"}, {"surface": "2 लाख", "value": "200000"}, {"surface": "₹15,000", "value": "15000"}]}
+{"id": "a214", "text": "मुझे ₹500 दो, मैं ₹200 लौटा दूंगा।", "category": "multi_amount", "amounts": [{"surface": "₹500", "value": "500"}, {"surface": "₹200", "value": "200"}]}
+{"id": "a215", "text": "आज सोना ₹61,500 और चांदी ₹74,000 रही।", "category": "multi_amount", "amounts": [{"surface": "₹61,500", "value": "61500"}, {"surface": "₹74,000", "value": "74000"}]}
+{"id": "a216", "text": "तिकीट ₹120 आणि जेवण ₹250 झाले.", "category": "multi_amount", "amounts": [{"surface": "₹120", "value": "120"}, {"surface": "₹250", "value": "250"}]}
+{"id": "a217", "text": "कर्ज 8 लाख आहे, हप्ता ₹14,000 आहे.", "category": "multi_amount", "amounts": [{"surface": "8 लाख", "value": "800000"}, {"surface": "₹14,000", "value": "14000"}]}
+{"id": "a218", "text": "Rs 700 से Rs 900 के बीच कुछ भी चलेगा।", "category": "multi_amount", "amounts": [{"surface": "Rs 700", "value": "700"}, {"surface": "Rs 900", "value": "900"}]}
+{"id": "a219", "text": "Fine ₹1,000 first offence, ₹5,000 second.", "category": "multi_amount", "amounts": [{"surface": "₹1,000", "value": "1000"}, {"surface": "₹5,000", "value": "5000"}]}
+{"id": "a220", "text": "Bank FD: 5 lakh at 7.1%, and RD of Rs 5,000 monthly.", "category": "multi_amount", "amounts": [{"surface": "5 lakh", "value": "500000"}, {"surface": "Rs 5,000", "value": "5000"}]}
+{"id": "a221", "text": "Jan sales ₹4.5 lakh, Feb ₹5.2 lakh, Mar ₹6.1 lakh.", "category": "multi_amount", "amounts": [{"surface": "₹4.5 lakh", "value": "450000"}, {"surface": "₹5.2 lakh", "value": "520000"}, {"surface": "₹6.1 lakh", "value": "610000"}]}
+{"id": "a222", "text": "Price Rs 1,999 (MRP Rs 2,999).", "category": "multi_amount", "amounts": [{"surface": "Rs 1,999", "value": "1999"}, {"surface": "Rs 2,999", "value": "2999"}]}
+{"id": "a223", "text": "Limit raised from 50k to 1L.", "category": "multi_amount", "amounts": [{"surface": "50k", "value": "50000"}, {"surface": "1L", "value": "100000"}]}
+{"id": "a224", "text": "Toll Rs 85 each way, Rs 130 return.", "category": "multi_amount", "amounts": [{"surface": "Rs 85", "value": "85"}, {"surface": "Rs 130", "value": "130"}]}
+{"id": "a225", "text": "Aapka EMI ₹8,450 aur processing fee ₹2,000 kata gaya.", "category": "multi_amount", "amounts": [{"surface": "₹8,450", "value": "8450"}, {"surface": "₹2,000", "value": "2000"}]}
+{"id": "a226", "text": "Mera rent 22k, bijli 1.5k, wifi ₹800 ka hai.", "category": "multi_amount", "amounts": [{"surface": "22k", "value": "22000"}, {"surface": "1.5k", "value": "1500"}, {"surface": "₹800", "value": "800"}]}
+{"id": "a227", "text": "Invoice: Design ₹30,000; Dev ₹1.2 lakh; Hosting ₹6,000.", "category": "multi_amount", "amounts": [{"surface": "₹30,000", "value": "30000"}, {"surface": "₹1.2 lakh", "value": "120000"}, {"surface": "₹6,000", "value": "6000"}]}
+{"id": "a228", "text": "टेंडर 3 करोड़ रुपये का, जमानत राशि 3 लाख रुपये।", "category": "multi_amount", "amounts": [{"surface": "3 करोड़ रुपये", "value": "30000000"}, {"surface": "3 लाख रुपये", "value": "300000"}]}
+{"id": "a229", "text": "Deposit ₹10,000 now, balance 40k later.", "category": "multi_amount", "amounts": [{"surface": "₹10,000", "value": "10000"}, {"surface": "40k", "value": "40000"}]}
+{"id": "a230", "text": "Raised Rs 3 crore, spent Rs 80 lakh so far.", "category": "multi_amount", "amounts": [{"surface": "Rs 3 crore", "value": "30000000"}, {"surface": "Rs 80 lakh", "value": "8000000"}]}
+{"id": "a231", "text": "पगार ₹१८,००० आणि भत्ता ₹२,५०० मिळतो.", "category": "multi_amount", "amounts": [{"surface": "₹१८,०००", "value": "18000"}, {"surface": "₹२,५००", "value": "2500"}]}
+{"id": "a232", "text": "Call me on 9876543210 after 6 pm.", "category": "hard_negative", "amounts": []}
+{"id": "a233", "text": "Helpline: 1800-123-4567 (toll free).", "category": "hard_negative", "amounts": []}
+{"id": "a234", "text": "Your OTP is 482915. Do not share it with anyone.", "category": "hard_negative", "amounts": []}
+{"id": "a235", "text": "Dear user, 739204 is your verification code for login.", "category": "hard_negative", "amounts": []}
+{"id": "a236", "text": "The Mughal Empire fell after 1857.", "category": "hard_negative", "amounts": []}
+{"id": "a237", "text": "Meeting scheduled for 14 November 2026 at 3:30 pm.", "category": "hard_negative", "amounts": []}
+{"id": "a238", "text": "Please see page 112 of the annual report.", "category": "hard_negative", "amounts": []}
+{"id": "a239", "text": "Flight AI 101 departs from gate 24 at 10:45.", "category": "hard_negative", "amounts": []}
+{"id": "a240", "text": "Room 305, second floor, near the lift.", "category": "hard_negative", "amounts": []}
+{"id": "a241", "text": "Package weight is 5 kg and 250 g.", "category": "hard_negative", "amounts": []}
+{"id": "a242", "text": "Add 2 litres of water and boil for 15 minutes.", "category": "hard_negative", "amounts": []}
+{"id": "a243", "text": "Interest rate on savings is 7.5% per annum.", "category": "hard_negative", "amounts": []}
+{"id": "a244", "text": "Attendance was 85 percent this term.", "category": "hard_negative", "amounts": []}
+{"id": "a245", "text": "Your PNR is 4521098763, coach B3, seat 42.", "category": "hard_negative", "amounts": []}
+{"id": "a246", "text": "A/c XX4521 linked to UPI id ramesh@okhdfc.", "category": "hard_negative", "amounts": []}
+{"id": "a247", "text": "Invoice no. 20260412 dated 12/04/2026.", "category": "hard_negative", "amounts": []}
+{"id": "a248", "text": "Dr. S. Cr. Menon will join the board.", "category": "hard_negative", "amounts": []}
+{"id": "a249", "text": "He studied at C.R. Naidu College.", "category": "hard_negative", "amounts": []}
+{"id": "a250", "text": "Cr. No. 211/2026 registered at Sector 5 police station.", "category": "hard_negative", "amounts": []}
+{"id": "a251", "text": "Dr/Cr columns must balance in the ledger.", "category": "hard_negative", "amounts": []}
+{"id": "a252", "text": "The 3 BHK has 2 bathrooms and a 150 sq ft balcony.", "category": "hard_negative", "amounts": []}
+{"id": "a253", "text": "Order #78234 shipped, arriving in 3 days.", "category": "hard_negative", "amounts": []}
+{"id": "a254", "text": "Aadhaar ends with 4321, PAN verified.", "category": "hard_negative", "amounts": []}
+{"id": "a255", "text": "Temperature rose to 41 degrees on Monday.", "category": "hard_negative", "amounts": []}
+{"id": "a256", "text": "Class 10 results declared; 94.2% pass rate.", "category": "hard_negative", "amounts": []}
+{"id": "a257", "text": "Train 12951 leaves platform 4 at 17:00.", "category": "hard_negative", "amounts": []}
+{"id": "a258", "text": "India won by 5 wickets with 12 balls to spare.", "category": "hard_negative", "amounts": []}
+{"id": "a259", "text": "He scored 112 runs off 78 balls.", "category": "hard_negative", "amounts": []}
+{"id": "a260", "text": "Kal 7 baje milte hain, 3 dost aa rahe hain.", "category": "hard_negative", "amounts": []}
+{"id": "a261", "text": "Mera number 98200 12345 hai, WhatsApp kar.", "category": "hard_negative", "amounts": []}
+{"id": "a262", "text": "Chapter 4 mein 25 questions hain, solve karo.", "category": "hard_negative", "amounts": []}
+{"id": "a263", "text": "Pin code 411001, Pune.", "category": "hard_negative", "amounts": []}
+{"id": "a264", "text": "Population grew to 1.4 billion by 2025.", "category": "hard_negative", "amounts": []}
+{"id": "a265", "text": "Vehicle MH12 AB 1234 was challaned near signal.", "category": "hard_negative", "amounts": []}
+{"id": "a266", "text": "Sector 21, Plot 18, Navi Mumbai.", "category": "hard_negative", "amounts": []}
+{"id": "a267", "text": "Serial no. 5500 and batch 20 are recalled.", "category": "hard_negative", "amounts": []}
+{"id": "a268", "text": "Bus no. 335 goes to the station every 20 minutes.", "category": "hard_negative", "amounts": []}
+{"id": "a269", "text": "The 2026 budget session begins on 1 February.", "category": "hard_negative", "amounts": []}
+{"id": "a270", "text": "My height is 5.8 ft and weight 70 kg.", "category": "hard_negative", "amounts": []}
+{"id": "a271", "text": "मेरा मोबाइल नंबर 9812345678 है।", "category": "hard_negative", "amounts": []}
+{"id": "a272", "text": "आपका ओटीपी 593021 है, किसी से साझा न करें।", "category": "hard_negative", "amounts": []}
+{"id": "a273", "text": "बैठक 12 नवंबर को सुबह 10 बजे होगी।", "category": "hard_negative", "amounts": []}
+{"id": "a274", "text": "पृष्ठ संख्या 45 पर देखें।", "category": "hard_negative", "amounts": []}
+{"id": "a275", "text": "उसे 85 प्रतिशत अंक मिले।", "category": "hard_negative", "amounts": []}
+{"id": "a276", "text": "कमरा नंबर 204 में बैठक है।", "category": "hard_negative", "amounts": []}
+{"id": "a277", "text": "वजन 60 किलो और ऊंचाई 170 सेमी है।", "category": "hard_negative", "amounts": []}
+{"id": "a278", "text": "सन 1947 में भारत स्वतंत्र हुआ।", "category": "hard_negative", "amounts": []}
+{"id": "a279", "text": "आमची बैठक 5 तारखेला सकाळी ९ वाजता आहे.", "category": "hard_negative", "amounts": []}
+{"id": "a280", "text": "माझा फोन नंबर ९८२२०१२३४५ आहे.", "category": "hard_negative", "amounts": []}
+{"id": "a281", "text": "खोली क्रमांक १२ मध्ये या.", "category": "hard_negative", "amounts": []}
+{"id": "a282", "text": "त्याला 92 टक्के गुण मिळाले.", "category": "hard_negative", "amounts": []}
+{"id": "a283", "text": "Bhai mera roll no. 2145 hai, check kar.", "category": "hard_negative", "amounts": []}
+{"id": "a284", "text": "Gate 7 se andar jao, lift 2 mein.", "category": "hard_negative", "amounts": []}
+{"id": "a285", "text": "The 2 L bottle costs the same as the 1 L one.", "category": "hard_negative", "amounts": []}
+{"id": "a286", "text": "Interest of 9 percent on 5 year term.", "category": "hard_negative", "amounts": []}
+{"id": "a287", "text": "Rated 4.5 stars by 1,250 customers.", "category": "hard_negative", "amounts": []}
+{"id": "a288", "text": "Event attended by 1,50,000 devotees on Sunday.", "category": "hard_negative", "amounts": []}
+{"id": "a289", "text": "Over 2,500 trees planted in the drive.", "category": "hard_negative", "amounts": []}
+{"id": "a290", "text": "Stadium capacity is 60,000 spectators.", "category": "hard_negative", "amounts": []}
+{"id": "a291", "text": "Cr is the abbreviation for crore in the financial report glossary.", "category": "hard_negative", "amounts": []}
+{"id": "a292", "text": "Section 420 of the IPC was invoked.", "category": "hard_negative", "amounts": []}
+{"id": "a293", "text": "Dial 112 for emergencies.", "category": "hard_negative", "amounts": []}
+{"id": "a294", "text": "Lat 18.5204, Long 73.8567.", "category": "hard_negative", "amounts": []}
+{"id": "a295", "text": "Account balance is -₹500 after the failed debit.", "category": "out_of_scope", "amounts": []}
+{"id": "a296", "text": "Overdrawn: (Rs 1,200) shown in brackets.", "category": "out_of_scope", "amounts": []}
+{"id": "a297", "text": "Refund adjusted: -Rs 350 applied to next bill.", "category": "out_of_scope", "amounts": []}
+{"id": "a298", "text": "Balance: -INR 2,000 overdue.", "category": "out_of_scope", "amounts": []}
+{"id": "a299", "text": "उसे डेढ़ लाख रुपये मिले।", "category": "out_of_scope", "amounts": []}
+{"id": "a300", "text": "डेढ़ करोड़ का घोटाला सामने आया।", "category": "out_of_scope", "amounts": []}
+{"id": "a301", "text": "ढाई हजार रुपये दंड लगाया गया।", "category": "out_of_scope", "amounts": []}
+{"id": "a302", "text": "सव्वा लाख रुपये की गाड़ी खरीदी।", "category": "out_of_scope", "amounts": []}
+{"id": "a303", "text": "सवा लाख रुपये का दान मिला।", "category": "out_of_scope", "amounts": []}
+{"id": "a304", "text": "साडेतीन लाख रुपये खर्च झाले.", "category": "out_of_scope", "amounts": []}
+{"id": "a305", "text": "पाच लाख रुपये कर्ज घेतले.", "category": "out_of_scope", "amounts": []}
+{"id": "a306", "text": "दस हजार रुपये दिले.", "category": "out_of_scope", "amounts": []}
+{"id": "a307", "text": "पांच सौ रुपये दे दो।", "category": "out_of_scope", "amounts": []}
+{"id": "a308", "text": "He took paanch hazaar rupaye from me.", "category": "out_of_scope", "amounts": []}
+{"id": "a309", "text": "Dus hazaar ka kaam hai, ho jayega.", "category": "out_of_scope", "amounts": []}
+{"id": "a310", "text": "Teen hazaar mein baat pakki.", "category": "out_of_scope", "amounts": []}
+{"id": "a311", "text": "Sirf ek hazaar do na yaar.", "category": "out_of_scope", "amounts": []}
+{"id": "a312", "text": "Fine of $500 was imposed at the airport.", "category": "out_of_scope", "amounts": []}
+{"id": "a313", "text": "Paid USD 1,200 for the conference ticket.", "category": "out_of_scope", "amounts": []}
+{"id": "a314", "text": "Ticket costs €80 per person.", "category": "out_of_scope", "amounts": []}
+{"id": "a315", "text": "Wire transfer of £2,500 received.", "category": "out_of_scope", "amounts": []}
+{"id": "a316", "text": "The firm raised 5 million dollars.", "category": "out_of_scope", "amounts": []}
+{"id": "a317", "text": "Annual revenue touched 3 billion USD.", "category": "out_of_scope", "amounts": []}
+{"id": "a318", "text": "Rent is AED 4,000 per month in Dubai.", "category": "out_of_scope", "amounts": []}
+{"id": "a319", "text": "Salary SGD 6,500 in Singapore.", "category": "out_of_scope", "amounts": []}
+{"id": "a320", "text": "Paid ¥250,000 for the camera in Tokyo.", "category": "out_of_scope", "amounts": []}
+{"id": "a321", "text": "Five lakh rupees were stolen.", "category": "out_of_scope", "amounts": []}
+{"id": "a322", "text": "He gave fifty thousand rupees as dowry.", "category": "out_of_scope", "amounts": []}
+{"id": "a323", "text": "One and a half crore for the villa.", "category": "out_of_scope", "amounts": []}
+{"id": "a324", "text": "आधा लाख रुपये जमा करो।", "category": "out_of_scope", "amounts": []}
+{"id": "a325", "text": "पौने दो लाख रुपये का बिल आया।", "category": "out_of_scope", "amounts": []}
+{"id": "a326", "text": "अडीच कोटी रुपये मंजूर झाले.", "category": "out_of_scope", "amounts": []}
+{"id": "a327", "text": "Bill came to paune do hazaar rupaye.", "category": "out_of_scope", "amounts": []}
+{"id": "a328", "text": "Sava lakh ka nuksan hua.", "category": "out_of_scope", "amounts": []}
