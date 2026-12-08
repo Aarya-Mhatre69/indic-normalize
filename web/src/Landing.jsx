@@ -252,7 +252,7 @@ function Export() {
         <div>
           <Pill>Export</Pill>
           <h2>From PDF to spreadsheet in <em>seconds</em></h2>
-          <p className="lede">A page takes about 3.5 seconds on an ordinary computer. Download the facts as CSV or JSON, with page, position and status on every row.</p>
+          <p className="lede">A page takes a few seconds on an ordinary computer. Download the facts as CSV or JSON, with page, position and status on every row.</p>
           <div className="chips">
             <span>Marathi opens correctly in Excel</span><span>Rejected facts left out</span><span>One GR or all of them</span>
           </div>
@@ -283,7 +283,7 @@ const NUMBERS = [
   ['38/38', 'GRs where subject and department were found'],
   ['34/36', 'GR numbers whose digits matched the hidden text'],
   ['32/36', 'issue dates matching the date in the GR code'],
-  ['3.5 s', 'to read a page on an ordinary CPU'],
+  ['3–6 s', 'to read a page on an ordinary CPU'],
 ]
 
 function Recent({ docs }) {
