@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 import shutil
 import subprocess
 from dataclasses import dataclass
@@ -17,6 +18,9 @@ from nirnay.textlayer import BBox
 
 DPI = 300
 SCALE = DPI / 72  # PDF points -> pixels
+_DEVANAGARI = re.compile(r"[\u0900-\u097f]")
+_STRAY = re.compile(r"[a-z]{3,}")  # lowercase only: keeps codes like PF or GR untouched
+_PURE_DEVA = re.compile(r"[\u0900-\u097f\u200c\u200d]+")
 
 
 @dataclass
@@ -52,19 +56,38 @@ class TesseractEngine:
         self.binary = binary
         self.langs = langs
         self.psm = psm
-        self.name = f"tesseract:{langs}"
+        self.name = f"tesseract:{langs}+r1"  # bump when the output changes (cache key)
 
     def recognize(self, image: Image.Image) -> list[OcrLine]:
+        lines = _lines_from_tsv(self._run(image, self.langs, self.psm, "tsv"))
+        for ln in lines:
+            if _DEVANAGARI.search(ln.text) and any(map(_STRAY.fullmatch, ln.text.split())):
+                x0, y0, x1, y1 = (v * SCALE for v in ln.bbox)
+                crop = image.crop((int(x0) - 12, int(y0) - 10, int(x1) + 12, int(y1) + 10))
+                ln.text = merge_second_reading(ln.text, self._run(crop, "mar", 7))
+        return lines
+
+    def _run(self, image: Image.Image, langs: str, psm: int, *output: str) -> str:
         buf = io.BytesIO()
         image.save(buf, format="PNG")
         proc = subprocess.run(
-            [self.binary, "stdin", "stdout", "-l", self.langs, "--psm", str(self.psm),
-             "--dpi", str(DPI), "tsv"],
+            [self.binary, "stdin", "stdout", "-l", langs, "--psm", str(psm),
+             "--dpi", str(DPI), *output],
             input=buf.getvalue(),
             capture_output=True,
             check=True,
         )
-        return _lines_from_tsv(proc.stdout.decode("utf-8"))
+        return proc.stdout.decode("utf-8")
+
+
+def merge_second_reading(first: str, second: str) -> str:
+    """Replace a stray Latin word only when the Marathi-only reading has a clean word there."""
+    a, b = first.split(), second.split()
+    if len(a) != len(b):
+        return first
+    return " ".join(
+        y if _STRAY.fullmatch(x) and _PURE_DEVA.fullmatch(y) else x for x, y in zip(a, b)
+    )
 
 
 def _lines_from_tsv(tsv: str) -> list[OcrLine]:

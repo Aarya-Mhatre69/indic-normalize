@@ -89,6 +89,10 @@ export default function Workspace() {
             </label>
           </form>
         </div>
+        <div className="ws__tools">
+          <a className="btn btn--outline" href="/api/export.csv" download>Export all as CSV</a>
+          <a className="btn btn--outline" href="/api/export.json" download>Export all as JSON</a>
+        </div>
         {msg && <p className={`notice ${msg.err ? 'notice--err' : 'notice--ok'}`}>{msg.text}</p>}
         <div className="doclist">
           {docs === null && <p className="empty">Loading…</p>}

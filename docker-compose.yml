@@ -1,0 +1,16 @@
+# One command:  docker compose up --build   then open http://localhost:8000
+services:
+  nirnay:
+    build:
+      context: .
+      dockerfile: service/Dockerfile
+    image: nirnay
+    ports:
+      - "127.0.0.1:8000:8000"   # no login yet, so this machine only
+    volumes:
+      - ./data:/data            # GR PDFs, OCR cache and the SQLite database
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/metrics')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

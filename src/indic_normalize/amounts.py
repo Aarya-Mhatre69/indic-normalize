@@ -43,7 +43,15 @@ _SUF_CUR = (
 )
 _NUM = r"\d+(?:,\d+)*(?:\.\d+)?"
 
-_START = re.compile(rf"{_NOT_BEFORE_WORD}(?:(?P<pre>{_PRE_CUR}){_H})?(?P<num>{_NUM})")
+_MINUS = "-\u2212"
+# "₹-500" is negative. "Rs.-500/-" is punctuation in Indian style, so only the ₹ sign takes this form.
+_START = re.compile(
+    rf"{_NOT_BEFORE_WORD}(?:(?P<pre>{_PRE_CUR}){_H}(?:(?<=₹)(?P<neg>[{_MINUS}]))?)?(?P<num>{_NUM})"
+)
+# Between the two ends of a range: "56100-177500", "5 ते 10 लाख", "5 to 10 lakh".
+_RANGE = re.compile(
+    rf"{_H}(?P<sep>[-–—]|ते(?!{_WORD})|{_ci('to')}(?!{_WORD})){_H}(?=\d)"
+)
 _SUFFIX = re.compile(rf"{_H}(?P<suf>{_SUF_CUR}){_NOT_AFTER_WORD}")
 
 # Marathi/Hindi case endings glued to a unit word ("3000 कोटीची", "5 लाखांच्या", "करोड़ों").
@@ -124,7 +132,45 @@ def _build(text: str, m: re.Match[str], *, allow_bare: bool) -> Amount | None:
         return None
     value = _scale(number, mult, len(ascii_num)) if mult is not None else number
     start = m.start()
+    negative = m.group("neg") is not None
+    # "-₹500": a minus glued to the currency marker and not joining two things.
+    if (
+        has_currency and m.group("pre") is not None and start > 0 and text[start - 1] in _MINUS
+        and (start == 1 or text[start - 2] in " \t\r\n(:=")
+    ):
+        negative, start = True, start - 1
+    if negative:
+        value = -value
     return Amount(value=value, currency="INR", start=start, end=end, text=text[start:end])
+
+
+def _range_ends(text: str, m: re.Match[str]) -> tuple[Amount, Amount] | None:
+    """Both ends of an ascending range where one side borrows the other's currency or unit."""
+    sep = _RANGE.match(text, m.end("num"))
+    if sep is None:
+        return None
+    m2 = _START.match(text, sep.end())
+    if m2 is None or m2.group("pre") is not None:
+        return None
+    second = _build(text, m2, allow_bare=True)
+    first = _build(text, m, allow_bare=True)
+    if first is None or second is None or first.end != m.end("num"):
+        return None  # the first number already has its own unit
+    low = Decimal(_to_ascii_digits(m.group("num").replace(",", "")))
+    high = Decimal(_to_ascii_digits(m2.group("num").replace(",", "")))
+    if high <= low or re.match(r"[./-]\d", text[m2.end("num"):]):
+        return None  # "2025-26" and dates are not ranges of money
+    unit = _UNIT.match(text, m2.end("num"))
+    has_currency = m.group("pre") is not None
+    if unit is not None:
+        tight = sep.group() in {"-", "–", "—"} or sep.group("sep") not in "-–—"
+        if not (has_currency or tight):
+            return None
+        mult = _MULT[str(unit.lastgroup)]
+        first = Amount(_scale(low, mult, len(m.group("num"))), "INR", first.start, first.end,
+                       first.text)
+        return first, second
+    return (first, second) if has_currency else None
 
 
 def find_amounts(text: str) -> list[Amount]:
@@ -138,6 +184,11 @@ def find_amounts(text: str) -> list[Amount]:
         m = _START.search(text, pos)
         if m is None:
             break
+        both = _range_ends(text, m)
+        if both is not None:
+            found.extend(both)
+            pos = both[1].end
+            continue
         amt = _build(text, m, allow_bare=False)
         raw_end = m.end("num")
         if amt is None:
@@ -156,9 +207,10 @@ def parse_indian_amount(text: str) -> Amount:
     """
     stripped = text.strip()
     offset = len(text) - len(text.lstrip())
-    m = _START.match(stripped)
+    skip = 1 if stripped[:1] and stripped[0] in _MINUS else 0
+    m = _START.match(stripped, skip)
     amt = _build(stripped, m, allow_bare=True) if m is not None else None
-    if amt is None or amt.end != len(stripped):
+    if amt is None or amt.start != 0 or amt.end != len(stripped):
         raise ValueError(f"not a single Indian amount: {text!r}")
     return Amount(
         value=amt.value,

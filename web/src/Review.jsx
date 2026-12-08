@@ -127,6 +127,10 @@ export default function Review({ id }) {
           <h2>{deptLabel(get('department'))}</h2>
           <p className="panel__sub">{get('gr_number') || doc.gr_id} · {get('date') || 'no date'} · {fields.length} fields</p>
           <div className="filters">
+            <a className="btn btn--secondary" href={`/api/documents/${id}/export.csv`} download>Export CSV</a>
+            <a className="btn btn--outline" href={`/api/documents/${id}/export.json`} download>Export JSON</a>
+          </div>
+          <div className="filters">
             {FILTERS.map(([k, label]) => (
               <button key={k} className={`chip ${filter === k ? 'chip--on' : ''}`} onClick={() => setFilter(k)}>
                 {label}{k === 'review' && counts.review ? ` (${counts.review})` : ''}

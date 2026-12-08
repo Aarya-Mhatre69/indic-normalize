@@ -7,11 +7,15 @@ GET  /api/documents/{id}       full result: pages (lines + boxes) and fields
 GET  /api/documents/{id}/pages/{n}.png   rendered page for the viewer
 POST /api/documents/{id}/fields/{field_id}  {"action": accept|correct|reject, "value": ...}
 GET  /api/metrics              review-queue and correction stats for the deployment
+GET  /api/export.{csv|json}    every fact from every processed GR
+GET  /api/documents/{id}/export.{csv|json}   facts of one GR
 """
 
 from __future__ import annotations
 
+import csv
 import io
+import json
 import os
 import re
 import uuid
@@ -24,6 +28,7 @@ import httpx
 from fastapi import BackgroundTasks, FastAPI, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from nirnay.corpus import PDF_URL
@@ -55,6 +60,24 @@ def engine() -> OcrEngine | None:
         return None  # text-layer only (dev on a machine without Tesseract)
 
 
+def _apply(f: dict[str, Any], action: str, value: str | None) -> None:
+    if action == "correct":
+        f["value"], f["source"], f["status"] = value, "human", "corrected"
+    elif action == "accept":
+        f["status"] = "verified" if f["status"] == "verified" else "accepted"
+    else:
+        f["status"] = "rejected"
+
+
+def _replay_reviews(doc_id: str, fields: list[dict[str, Any]]) -> None:
+    """Re-reading a document must never lose what a person already decided."""
+    for c in store.corrections(doc_id):
+        match = next((f for f in fields
+                      if f["name"] == c["field_name"] and f["value"] == c["old_value"]), None)
+        if match is not None:
+            _apply(match, c["action"], c["new_value"])
+
+
 def process(doc_id: str) -> None:
     doc = store.get(doc_id)
     if doc is None:
@@ -64,7 +87,9 @@ def process(doc_id: str) -> None:
         eng = engine()
         pages = read_pdf(PDF_DIR / f"{doc_id}.pdf", eng, CACHE_DIR)
         fields = extract_gr(pages, doc["gr_id"])
-        result = {"pages": [asdict(p) for p in pages], "fields": [asdict(f) for f in fields]}
+        records = [asdict(f) for f in fields]
+        _replay_reviews(doc_id, records)
+        result = {"pages": [asdict(p) for p in pages], "fields": records}
         store.save_result(doc_id, eng.name if eng else "text_layer_only", result)
     except Exception as exc:  # surfaced to the UI, not swallowed
         store.set_status(doc_id, "failed", f"{type(exc).__name__}: {exc}")
@@ -144,14 +169,9 @@ def review_field(doc_id: str, field_id: str, body: Review) -> dict[str, Any]:
     if f is None:
         raise HTTPException(404, "no such field")
     old = f["value"]
-    if body.action == "correct":
-        if body.value is None:
-            raise HTTPException(422, "value required for correct")
-        f["value"], f["source"], f["status"] = body.value, "human", "corrected"
-    elif body.action == "accept":
-        f["status"] = "verified" if f["status"] == "verified" else "accepted"
-    else:
-        f["status"] = "rejected"
+    if body.action == "correct" and body.value is None:
+        raise HTTPException(422, "value required for correct")
+    _apply(f, body.action, body.value)
     store.record_correction(doc_id, field_id, f["name"], body.action, old, f["value"])
     store.save_result(doc_id, doc["engine"], doc["result"])
     return f
@@ -180,6 +200,71 @@ def metrics() -> dict[str, Any]:
         ),
         "per_field": per_field,
     }
+
+
+COLUMNS = ["gr_id", "document_id", "field", "value", "raw_text", "page",
+           "x0", "y0", "x1", "y1", "status", "confidence", "source", "checks"]
+
+
+def _rows(doc: dict[str, Any]) -> list[dict[str, Any]]:
+    """One row per fact. Facts a person rejected are left out."""
+    return [
+        {
+            "gr_id": doc["gr_id"], "document_id": doc["id"], "field": f["name"],
+            "value": f["value"], "raw_text": f["raw"], "page": f["page"],
+            **dict(zip(("x0", "y0", "x1", "y1"), (round(v, 1) for v in f["bbox"]))),
+            "status": f["status"], "confidence": f["confidence"], "source": f["source"],
+            "checks": "; ".join(f["checks"]),
+        }
+        for f in doc["result"]["fields"] if f["status"] != "rejected"
+    ]
+
+
+def _cell(v: Any) -> Any:
+    """Stop spreadsheet apps from running text that starts like a formula."""
+    if isinstance(v, str) and v[:1] in "=+-@\t\r" and not re.fullmatch(r"-?\d+(\.\d+)?", v):
+        return "'" + v
+    return v
+
+
+def _export(rows: list[dict[str, Any]], fmt: str, name: str) -> Response:
+    if fmt == "json":
+        body = json.dumps(rows, ensure_ascii=False, indent=2).encode()
+        media = "application/json"
+    elif fmt == "csv":
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, COLUMNS)
+        w.writeheader()
+        w.writerows({k: _cell(v) for k, v in r.items()} for r in rows)
+        body = buf.getvalue().encode("utf-8-sig")  # BOM: Excel then shows Marathi correctly
+        media = "text/csv; charset=utf-8"
+    else:
+        raise HTTPException(404, "export format must be csv or json")
+    return Response(body, media_type=media,
+                    headers={"Content-Disposition": f'attachment; filename="{name}.{fmt}"'})
+
+
+@app.get("/api/export.{fmt}")
+def export_all(fmt: str) -> Response:
+    rows: list[dict[str, Any]] = []
+    for d in store.list():
+        if d["status"] == "done" and (doc := store.get(d["id"])) is not None:
+            rows += _rows(doc)
+    return _export(rows, fmt, "nirnay-facts")
+
+
+@app.get("/api/documents/{doc_id}/export.{fmt}")
+def export_one(doc_id: str, fmt: str) -> Response:
+    doc = store.get(doc_id)
+    if doc is None or doc["result"] is None:
+        raise HTTPException(404, "no such processed document")
+    return _export(_rows(doc), fmt, f"nirnay-{doc['gr_id'] or doc_id}")
+
+
+# The built web app, when present (Docker image). Mounted last so /api wins.
+_web = Path(os.environ.get("NIRNAY_WEB", "web-dist"))
+if _web.is_dir():
+    app.mount("/", StaticFiles(directory=_web, html=True), name="web")
 
 
 __all__ = ["app", "summarize"]

@@ -42,7 +42,10 @@ Rules:
 - Grouping commas are stripped only if they form valid Indian (`1,50,000`) or western (`150,000`) grouping; otherwise it is not one amount (find_amounts yields the leading valid part only).
 - A bare number with **no** currency marker and **no** unit is NOT an amount for `find_amounts` (avoid matching "page 12"); `parse_indian_amount("1,50,000")` IS accepted (whole-string call is explicit intent) with currency "INR".
 - Single-letter `l`/`k` only count when glued to the digit (`2L`, `5k`), never when separated by space.
-- Negative: leading `-` or `(…)` not supported in v0.1 (documented limit).
+- Negative: only an explicit minus glued to the marker (`-₹500`, `₹-500`, `-Rs 1,200`). Parentheses are
+  not read as negative: Indian orders use them to restate amounts (`(रु. 5 लाख)`).
+- Ranges: `रु.56100-177500`, `5 ते 10 लाख`, `Rs 5 to 10 crore` give both ends, each borrowing the other's
+  currency or unit. Only ascending pairs, so `2025-26` and dates are never ranges.
 - Unit without number (`lakh`) is not an amount.
 - Span offsets index into the original input string.
 
@@ -66,7 +69,7 @@ tests/          pytest + hypothesis
 ```
 
 ## Known limits (v0.1)
-No negatives, no spoken number words ("डेढ़ लाख", "सव्वा"), no fractions words, no non-INR currencies, no Romanised-Hindi units (`lakh`/`crore` Latin spellings are covered; `hazaar` is not).
+No accounting-style `(…)` negatives, no spoken number words ("डेढ़ लाख", "सव्वा"), no fractions words, no non-INR currencies, no Romanised-Hindi units (`lakh`/`crore` Latin spellings are covered; `hazaar` is not).
 
 ## Decisions made during implementation (v0.1)
 - `Script` is `(str, Enum)` (not `StrEnum`) to keep the 3.10 floor. `OTHER` counts as a script, so Latin + Arabic is `MIXED`.

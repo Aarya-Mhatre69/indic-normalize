@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from datetime import date
+from decimal import Decimal
 
 from indic_normalize import clean_for_nlp, find_amounts, normalize_numerals
 
@@ -123,6 +124,40 @@ def _union(lines: list[ReadLine]) -> BBox:
     )
 
 
+# A table heading such as "(रु. लाखात)" gives the unit for the bare numbers in the cells below.
+_TABLE_UNIT = re.compile(r"(?P<unit>हजारात|लाखात|लक्षात|कोटीत)\s*\)")
+_TABLE_MULT = {"हजारात": 10**3, "लाखात": 10**5, "लक्षात": 10**5, "कोटीत": 10**7}
+_TABLE_END = re.compile(r"उपरोक्त|संकेतस्थळ|वरीलप्रमाणे|सदर\s+खर्च")
+_CELL = re.compile(r"(?<![\d.,/-])(?:\d{1,3}(?:,\d{2,3})+|\d+)\.(?:\d{4}|\d{2})(?![\d.,/])")
+_TABLE_LINES = 40
+_STRAY_LATIN = re.compile(r"\b[a-z]{3,}\b")
+
+
+def _table_cells(page: ReadPage) -> list[tuple[str, Decimal, ReadLine, str]]:
+    """(raw cell, rupees, line, unit word) for decimal numbers under a unit heading."""
+    out: list[tuple[str, Decimal, ReadLine, str]] = []
+    unit, left = "", 0
+    for ln in page.lines:
+        text = _norm(ln.text)
+        if m := _TABLE_UNIT.search(text):
+            unit, left = m["unit"], _TABLE_LINES
+            continue
+        if not left:
+            continue
+        if _TABLE_END.search(text):
+            left = 0
+            continue
+        left -= 1
+        covered = [(a.start, a.end) for a in find_amounts(text)]
+        for c in _CELL.finditer(normalize_numerals(text)):
+            if any(s < c.end() and c.start() < e for s, e in covered):
+                continue
+            value = Decimal(c.group().replace(",", "")) * _TABLE_MULT[unit]
+            if value:
+                out.append((c.group(), value.quantize(Decimal(1)), ln, unit))
+    return out
+
+
 def extract_gr(pages: list[ReadPage], gr_id: str | None = None) -> list[Field]:
     fields: list[Field] = []
     if not pages or not pages[0].lines:
@@ -153,6 +188,9 @@ def extract_gr(pages: list[ReadPage], gr_id: str | None = None) -> list[Field]:
         subj = re.sub(r"^\s*विषय\s*[:-]?\s*", "", subj).strip()
         if subj:
             add("subject", subj, subj_lines, False, [])
+            if _STRAY_LATIN.search(subj):
+                fields[-1].status = "review"
+                fields[-1].checks.append("Latin letters inside Marathi: check spelling")
 
     # Department: between "महाराष्ट्र शासन" and the GR-number line, ending in विभाग.
     if mah is not None:
@@ -224,5 +262,13 @@ def extract_gr(pages: list[ReadPage], gr_id: str | None = None) -> list[Field]:
                 raw=a.text, page=page.number, bbox=_union(touched),
                 confidence=round(conf, 3), source=touched[0].source,
                 status=_status(conf, ok), checks=checks, context=ctx,
+            ))
+        # Table cells are read from a heading, not from the number itself: always for a person.
+        for raw, value, ln, unit in _table_cells(page):
+            fields.append(Field(
+                id=f"amount-{len(fields)}", name="amount", value=str(value),
+                raw=raw, page=page.number, bbox=ln.bbox,
+                confidence=round(ln.confidence, 3), source=ln.source, status="review",
+                checks=[f"table cell, unit from heading ({unit})"], context=_norm(ln.text),
             ))
     return fields

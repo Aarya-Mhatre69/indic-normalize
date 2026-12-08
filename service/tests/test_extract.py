@@ -1,4 +1,5 @@
 from nirnay.extract import extract_gr
+from nirnay.ocr import merge_second_reading
 from nirnay.reading import ReadLine, ReadPage, _digit_stream
 from nirnay.textlayer import Verdict, assess
 
@@ -118,3 +119,33 @@ def test_reference_date_wrapped_to_next_line():
     fs = extract_gr([page(lines, layer="")], "202609291823356625")
     (ref,) = by_name(fs, "reference")
     assert ref.value == "2017-12-21" and "joined across a line break" in ref.checks
+
+
+def test_table_cells_take_unit_from_heading_and_always_need_review():
+    rows = [
+        "(रु. लाखात)",
+        "योजनेचे नाव लेखाशिर्ष सन २०२५-२६ दिनांक ०१.१०.२०२६",
+        "आश्रमशाळा | २२२५डी७३४ | ५०, इतर खर्च ३५००.०० २.००",
+        "उपरोक्तप्रमाणे निधी वितरीत करण्यात येत आहे.",
+        "टक्केवारी १२.५०",
+    ]
+    amounts = by_name(extract_gr([page(rows)]), "amount")
+    assert [a.value for a in amounts] == ["350000000", "200000"]
+    assert {a.status for a in amounts} == {"review"}
+
+
+def test_prose_word_lakshat_is_not_a_table_heading():
+    rows = ["सूचना लक्षात घेऊन पुढील कार्यवाही करावी.", "आवृत्ती १२.५०"]
+    assert by_name(extract_gr([page(rows)]), "amount") == []
+
+
+def test_subject_with_stray_latin_goes_to_review():
+    lines = ["प्रकल्पाकरीता eshiya बँकेकडून", "महाराष्ट्र शासन", "नगर विकास विभाग"]
+    (subj,) = by_name(extract_gr([page(lines)]), "subject")
+    assert subj.status == "review" and subj.checks
+
+
+def test_second_reading_replaces_only_clean_marathi_words():
+    assert merge_second_reading("गट-क atte कर्मचारी", "गट-क मधील कर्मचारी") == "गट-क मधील कर्मचारी"
+    assert merge_second_reading("प्रकल्प eshiya", "प्रकल्प 651/8") == "प्रकल्प eshiya"
+    assert merge_second_reading("एक abc", "एक दोन तीन") == "एक abc"

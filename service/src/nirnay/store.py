@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS documents (
     engine TEXT,
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL,
-    result TEXT                    -- JSON: {pages: [...], fields: [...]}
+    result TEXT,                   -- JSON: {pages: [...], fields: [...]}
+    summary TEXT                   -- JSON: small digest so listing never parses results
 );
 CREATE TABLE IF NOT EXISTS corrections (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -45,6 +46,19 @@ class Store:
         self.path = path
         with self._conn() as c:
             c.executescript(SCHEMA)
+            self._migrate(c)
+
+    @staticmethod
+    def _migrate(c: sqlite3.Connection) -> None:
+        """Add and backfill the summary column on databases created before it existed."""
+        if "summary" not in {r["name"] for r in c.execute("PRAGMA table_info(documents)")}:
+            c.execute("ALTER TABLE documents ADD COLUMN summary TEXT")
+        for r in c.execute(
+            "SELECT id, result FROM documents WHERE summary IS NULL AND result IS NOT NULL"
+        ).fetchall():
+            digest = summarize(json.loads(r["result"])["fields"])
+            c.execute("UPDATE documents SET summary=? WHERE id=?",
+                      (json.dumps(digest, ensure_ascii=False), r["id"]))
 
     @contextmanager
     def _conn(self) -> Iterator[sqlite3.Connection]:
@@ -75,8 +89,10 @@ class Store:
     def save_result(self, doc_id: str, engine: str, result: dict[str, Any]) -> None:
         with self._conn() as c:
             c.execute(
-                "UPDATE documents SET status='done', engine=?, result=?, updated_at=? WHERE id=?",
-                (engine, json.dumps(result, ensure_ascii=False), now(), doc_id),
+                "UPDATE documents SET status='done', engine=?, result=?, summary=?, updated_at=? "
+                "WHERE id=?",
+                (engine, json.dumps(result, ensure_ascii=False),
+                 json.dumps(summarize(result["fields"]), ensure_ascii=False), now(), doc_id),
             )
 
     def get(self, doc_id: str) -> dict[str, Any] | None:
@@ -91,15 +107,13 @@ class Store:
     def list(self) -> list[dict[str, Any]]:
         with self._conn() as c:
             rows = c.execute(
-                "SELECT id, filename, gr_id, status, error, engine, created_at, updated_at, result "
+                "SELECT id, filename, gr_id, status, error, engine, created_at, updated_at, summary "
                 "FROM documents ORDER BY created_at DESC"
             ).fetchall()
         out = []
         for r in rows:
             d = dict(r)
-            res = json.loads(d.pop("result")) if r["result"] else None
-            fields = res["fields"] if res else []
-            d["summary"] = summarize(fields)
+            d["summary"] = json.loads(d["summary"]) if d["summary"] else summarize([])
             out.append(d)
         return out
 
@@ -114,9 +128,13 @@ class Store:
                 (doc_id, field_id, field_name, action, old, new, now()),
             )
 
-    def corrections(self) -> list[dict[str, Any]]:
+    def corrections(self, doc_id: str | None = None) -> list[dict[str, Any]]:
+        sql = "SELECT * FROM corrections"
+        args: tuple[str, ...] = ()
+        if doc_id is not None:
+            sql, args = f"{sql} WHERE document_id=?", (doc_id,)
         with self._conn() as c:
-            return [dict(r) for r in c.execute("SELECT * FROM corrections ORDER BY id").fetchall()]
+            return [dict(r) for r in c.execute(f"{sql} ORDER BY id", args).fetchall()]
 
 
 def summarize(fields: list[dict[str, Any]]) -> dict[str, Any]:

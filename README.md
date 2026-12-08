@@ -20,6 +20,23 @@ clean_for_nlp("  नमस्ते​   दुनिया  १२३ ")  # '�
 # [('LATIN', 'hello '), ('DEVANAGARI', 'नमस्ते 12')]
 ```
 
+## Nirnay: the app built on it
+Nirnay (निर्णय) reads Maharashtra Government Resolution PDFs, pulls out subject, department, GR number,
+date, amounts and references, and keeps the page and box for each one. A person reviews what it is unsure of.
+
+```bash
+docker compose up --build
+```
+Then open http://localhost:8000. Data (PDFs, OCR cache, SQLite) lives in `data/`. There is no login, so the
+compose file listens on this machine only.
+
+- Import a GR by its 18-digit code, or upload a PDF.
+- Export one GR or all of them as CSV or JSON.
+- "Verified" means the digits agree with a second source. It does not check the unit word (lakh, crore).
+- Amounts inside tables take their unit from the table heading and are always marked for review.
+
+Independent open-source project, not affiliated with the Government of Maharashtra.
+
 ## Install
 ```bash
 pip install indic-normalize   # not yet published; see Status
@@ -54,11 +71,11 @@ The baseline's recall collapses on Devanagari digits (0.26) and Devanagari unit 
 **Caveats:** the gold set is synthetic, written by an AI annotator that did not see the implementation, and has not been human-audited yet. The baseline is one regex, not other libraries. Do not read this as production accuracy on real bank SMS data.
 
 ## Measured (Python 3.10, Windows, 100-char mixed sentence, single run of this machine)
-- Tests: 159 passing, 100% line coverage (pytest + hypothesis).
+- Tests: 190 passing (pytest + hypothesis).
 - `find_amounts` ~51 us, `clean_for_nlp` ~37 us, `script_spans` ~60 us, `normalize_numerals` ~20 us per call.
 
 ## Limits (v0.1)
-No negative amounts, no spoken number words (`डेढ़ लाख`, `सव्वा`), no non-INR currencies, no Romanised unit spellings like `hazaar`, no Romanised-Hinglish spelling normalisation (see `dhvani` for that).
+No accounting-style `(…)` negatives, no spoken number words (`डेढ़ लाख`, `सव्वा`), no non-INR currencies, no Romanised unit spellings like `hazaar`, no Romanised-Hinglish spelling normalisation (see `dhvani` for that).
 
 ## Status
 Pre-release 0.1.0, not yet on PyPI.

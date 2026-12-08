@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+
+- Add: both ends of money ranges (`रु.56100-177500`, `5 ते 10 लाख`).
+- Add: explicit negatives (`-₹500`, `₹-500`).
 - Marathi `लक्ष` recognised as lakh (was silently parsed as a bare number: `रु. 150 लक्ष` gave 150).
 - `रुपये`/`रुपए`/`रूपये`/`रुपया` accepted before the number (`रुपये २५,००,०००/-`).
 - Marathi case endings after units (`3000 कोटीची`, `5 लाखांच्या`) no longer drop the unit (was ₹3000 for ₹3000 crore).

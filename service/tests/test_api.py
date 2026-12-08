@@ -64,3 +64,22 @@ def test_upload_process_review_metrics(client):
     assert m["documents"] == 1 and m["reviews"] == 1 and m["reviewed_accuracy"] == 0.0
 
     assert client.get("/api/documents").json()[0]["summary"]["fields"] == len(fields)
+
+    one = client.get(f"/api/documents/{doc_id}/export.csv")
+    assert one.status_code == 200 and one.content.startswith(b"\xef\xbb\xbf")
+    assert "attachment" in one.headers["content-disposition"]
+    rows = client.get("/api/export.json").json()
+    assert len(rows) == len(fields) and rows[0]["value"] == "fixed"
+    assert client.get("/api/export.xml").status_code == 404
+
+    # Reading the same PDF again keeps the human correction.
+    client.post("/api/documents",
+                files={"file": (SAMPLE.name, SAMPLE.read_bytes(), "application/pdf")})
+    again = client.get(f"/api/documents/{doc_id}").json()["result"]["fields"]
+    assert again[0]["value"] == "fixed" and again[0]["status"] == "corrected"
+
+
+def test_csv_cells_cannot_start_a_formula():
+    from nirnay.api import _cell
+
+    assert _cell("=1+1") == "'=1+1" and _cell("-500") == "-500" and _cell("विभाग") == "विभाग"

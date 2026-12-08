@@ -308,3 +308,40 @@ def test_marathi_case_endings_after_unit(text, surface, value):
 def test_indian_grouping_with_three_digit_head(text, value):
     (a,) = find_amounts(text)
     assert a.value == Decimal(value)
+
+
+@pytest.mark.parametrize(
+    ("text", "values"),
+    [
+        ("वेतनश्रेणी रु.56100-177500 अशी", [56100, 177500]),
+        ("₹ 56,100 - 1,77,500", [56100, 177500]),
+        ("5 ते 10 लाख", [500000, 1000000]),
+        ("Rs 5 to 10 crore", [50000000, 100000000]),
+        ("रु.5-10 लाख", [500000, 1000000]),
+        ("सन 2025-26 मध्ये रु.100", [100]),
+        ("रु.500 - 6 महिने", [500]),
+        ("प्रभाग 5 - 10 लाख", [1000000]),
+        ("रु.100-01.10.2026", [100]),
+    ],
+)
+def test_ranges(text: str, values: list[int]) -> None:
+    assert [a.value for a in find_amounts(text)] == [Decimal(v) for v in values]
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [("-₹500", -500), ("₹-500", -500), ("balance: -Rs 1,200", -1200),
+     ("(रु. 5 लाख)", 500000)],
+)
+def test_explicit_negatives_only(text: str, value: int) -> None:
+    assert [a.value for a in find_amounts(text)] == [Decimal(value)]
+
+
+def test_dash_after_rs_is_never_a_minus() -> None:
+    assert all(a.value > 0 for a in find_amounts("Rs.-500/-"))
+
+
+def test_parse_single_negative() -> None:
+    assert parse_indian_amount("-₹500").value == Decimal(-500)
+    with pytest.raises(ValueError):
+        parse_indian_amount("-500")
