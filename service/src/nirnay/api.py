@@ -196,7 +196,8 @@ def metrics() -> dict[str, Any]:
         "reviews": len(corr),
         # Field accuracy measured on human-reviewed fields only: the honest number.
         "reviewed_accuracy": (
-            sum(1 for c in reviewed if c["action"] == "accept") / len(reviewed) if reviewed else None
+            sum(1 for c in reviewed if c["action"] == "accept") / len(reviewed)
+            if reviewed else None
         ),
         "per_field": per_field,
     }
@@ -212,7 +213,7 @@ def _rows(doc: dict[str, Any]) -> list[dict[str, Any]]:
         {
             "gr_id": doc["gr_id"], "document_id": doc["id"], "field": f["name"],
             "value": f["value"], "raw_text": f["raw"], "page": f["page"],
-            **dict(zip(("x0", "y0", "x1", "y1"), (round(v, 1) for v in f["bbox"]))),
+            **dict(zip(("x0", "y0", "x1", "y1"), (round(v, 1) for v in f["bbox"]), strict=False)),
             "status": f["status"], "confidence": f["confidence"], "source": f["source"],
             "checks": "; ".join(f["checks"]),
         }

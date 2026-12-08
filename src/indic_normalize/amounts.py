@@ -44,7 +44,7 @@ _SUF_CUR = (
 _NUM = r"\d+(?:,\d+)*(?:\.\d+)?"
 
 _MINUS = "-\u2212"
-# "₹-500" is negative. "Rs.-500/-" is punctuation in Indian style, so only the ₹ sign takes this form.
+# "₹-500" is negative. "Rs.-500/-" is punctuation in Indian style, so only ₹ takes this form.
 _START = re.compile(
     rf"{_NOT_BEFORE_WORD}(?:(?P<pre>{_PRE_CUR}){_H}(?:(?<=₹)(?P<neg>[{_MINUS}]))?)?(?P<num>{_NUM})"
 )

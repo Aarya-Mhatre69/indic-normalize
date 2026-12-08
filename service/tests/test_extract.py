@@ -28,7 +28,9 @@ LAYER = (
 
 def page(lines: list[str], conf: float = 0.95, layer: str = LAYER) -> ReadPage:
     p = ReadPage(1, 595, 842, "corrupt", layer_digits=_digit_stream(layer))
-    p.lines = [ReadLine(t, (10, 20 * i, 300, 20 * i + 15), conf, "ocr") for i, t in enumerate(lines)]
+    p.lines = [
+        ReadLine(t, (10, 20 * i, 300, 20 * i + 15), conf, "ocr") for i, t in enumerate(lines)
+    ]
     return p
 
 

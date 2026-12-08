@@ -86,7 +86,8 @@ def merge_second_reading(first: str, second: str) -> str:
     if len(a) != len(b):
         return first
     return " ".join(
-        y if _STRAY.fullmatch(x) and _PURE_DEVA.fullmatch(y) else x for x, y in zip(a, b)
+        y if _STRAY.fullmatch(x) and _PURE_DEVA.fullmatch(y) else x
+        for x, y in zip(a, b, strict=False)
     )
 
 

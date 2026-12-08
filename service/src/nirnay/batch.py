@@ -3,7 +3,8 @@
 Coverage = share of documents where a field was found at all. It is NOT accuracy: accuracy
 is only measured on human-reviewed fields (see /api/metrics).
 
-Usage (inside the nirnay image): python -m nirnay.batch /data/gr --cache /data/cache --out /data/batch.jsonl
+Usage (inside the nirnay image):
+    python -m nirnay.batch /data/gr --cache /data/cache --out /data/batch.jsonl
 """
 
 from __future__ import annotations
@@ -51,7 +52,8 @@ def main() -> None:
     for name in CORE:
         print(f"  {name:11} {found[name]:3}/{n}  {dict(per_field_status.get(name, {}))}")
     total = sum(status.values())
-    print(f"fields: {total}  " + "  ".join(f"{k}={v} ({v / total:.0%})" for k, v in status.most_common()))
+    shares = (f"{k}={v} ({v / total:.0%})" for k, v in status.most_common())
+    print(f"fields: {total}  " + "  ".join(shares))
 
 
 if __name__ == "__main__":

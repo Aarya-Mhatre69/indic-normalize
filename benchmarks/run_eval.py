@@ -142,7 +142,8 @@ def main() -> int:
     print(f"gold items: {len(rows)}   gold amounts: {sum(len(r['amounts']) for r in rows)}\n")
     for name, res in results.items():
         print(f"{name}: P={res['precision']:.3f} R={res['recall']:.3f} F1={res['f1']:.3f} "
-              f"exact-text={res['exact_text_accuracy']:.3f} median={res['median_latency_us']:.1f}us")
+              f"exact-text={res['exact_text_accuracy']:.3f} "
+              f"median={res['median_latency_us']:.1f}us")
         for c, v in res["per_category"].items():
             print(f"    {c:22s} tp={v['tp']:3d} fp={v['fp']:3d} fn={v['fn']:3d} "
                   f"P={v['p']:.2f} R={v['r']:.2f}")

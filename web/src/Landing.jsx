@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, deptLabel, inr } from './api.js'
+import { api, DEMO, REPO, deptLabel, inr } from './api.js'
 import { Border, Kolam, Leaf } from './Patterns.jsx'
 
 export function Logo() {
@@ -20,7 +20,7 @@ export function GovStrip() {
   return (
     <div className="govstrip">
       <div className="wrap govstrip__in">
-        <span>Independent open-source tool. Not an official Government of Maharashtra website</span>
+        <span>Independent open-source tool. Not an official Government of Maharashtra website{DEMO && '. Read-only demo'}</span>
         <span className="govstrip__size" role="group" aria-label="Text size">
           {[[90, 'A−'], [100, 'A'], [115, 'A+']].map(([v, l]) => (
             <button key={v} onClick={() => setSize(v)} aria-pressed={size === v}>{l}</button>
@@ -57,7 +57,13 @@ function Hero({ pilot }) {
   const submit = async (e) => {
     e.preventDefault()
     setErr(null)
-    try { await api.importGr(code.trim()); window.location.hash = '#/app' }
+    try {
+      // In the demo a code can only open a GR that is already in the snapshot.
+      const known = DEMO && pilot.docs?.find((d) => d.gr_id === code.trim())
+      if (known) { window.location.hash = `#/doc/${known.id}`; return }
+      await api.importGr(code.trim())
+      window.location.hash = '#/app'
+    }
     catch (x) { setErr(x.message) }
   }
   const { show, metrics } = pilot
@@ -269,8 +275,8 @@ function Export() {
               </tbody>
             </table>
             <div className="sheet__btns">
-              <a className="btn btn--saffron" href="/api/export.csv" download>Export CSV</a>
-              <a className="btn btn--line" href="/api/export.json" download>Export JSON</a>
+              <a className="btn btn--saffron" href={api.exportUrl('csv')} download>Export CSV</a>
+              <a className="btn btn--line" href={api.exportUrl('json')} download>Export JSON</a>
             </div>
           </div>
         </div>
@@ -335,7 +341,10 @@ function Cta() {
         <h2>Start reading GRs<br />on your own computer</h2>
         <p>One command, no account, nothing uploaded to anyone else</p>
         <code className="cta__cmd">docker compose up --build</code>
-        <a className="btn btn--dark" href="#/app">Open the workspace</a>
+        <div className="cta__btns">
+          <a className="btn btn--dark" href="#/app">Open the workspace</a>
+          <a className="btn btn--line" href={REPO}>Get the code</a>
+        </div>
       </div>
     </section>
   )
@@ -352,7 +361,7 @@ export function Footer() {
         </div>
         <div><h4>Product</h4><a href="#/app">Workspace</a><a href="#/#check">How it checks</a><a href="#/#facts">What you get</a></div>
         <div><h4>Data</h4><a href="https://gr.maharashtra.gov.in/1145/Government-Resolutions">Official GR portal</a><a href="https://github.com/orgpedia/mahGRs">orgpedia/mahGRs (MIT)</a></div>
-        <div><h4>Built with</h4><span>indic-normalize (MIT)</span><span>Tesseract OCR</span></div>
+        <div><h4>Built with</h4><a href={REPO}>Source on GitHub</a><span>indic-normalize (MIT)</span><span>Tesseract OCR</span></div>
       </div>
       <div className="wrap footer__legal">
         Nirnay is an independent open-source project. It is not affiliated with, endorsed by, or operated by

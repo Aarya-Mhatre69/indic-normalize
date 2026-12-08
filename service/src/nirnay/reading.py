@@ -12,7 +12,6 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from indic_normalize import normalize_numerals
-
 from nirnay import textlayer
 from nirnay.ocr import OcrEngine, OcrLine, render_page
 from nirnay.textlayer import BBox, Verdict

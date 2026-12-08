@@ -230,6 +230,8 @@ small { font-size: 0.78rem; color: var(--ink-3); }
 /* CTA */
 .cta { position: relative; isolation: isolate; overflow: hidden; text-align: center; color: #fff; border-radius: 28px; margin: 96px 0; padding: 80px 24px; background: radial-gradient(70% 90% at 50% 0%, #ffbb4d, transparent 70%), linear-gradient(180deg, #ee8312, #b94f08); display: flex; flex-direction: column; align-items: center; }
 .cta p { margin: 16px 0 20px; }
+.cta__btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.cta .btn--line { color: var(--ink); }
 .cta__cmd { font: 400 0.92rem var(--mono); background: #ffffff2e; border: 1px solid #ffffff66; border-radius: 999px; padding: 8px 20px; margin-bottom: 16px; max-width: 100%; }
 .leaf--a { left: -150px; bottom: -70px; transform: rotate(-32deg); z-index: -1; }
 .leaf--b { right: -150px; top: -50px; transform: rotate(148deg); z-index: -1; }

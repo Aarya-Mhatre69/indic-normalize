@@ -1,5 +1,10 @@
+// The hosted demo is static files: a snapshot of the pilot, built by scripts/build_demo.py.
+export const DEMO = import.meta.env.VITE_DEMO === '1'
+export const REPO = 'https://github.com/Aarya-Mhatre69/indic-normalize'
+const READ_ONLY = 'This is a read-only demo. Run Nirnay on your own computer to import and review GRs.'
+
 async function req(path, opts) {
-  const r = await fetch(`/api${path}`, opts)
+  const r = await fetch(DEMO ? path : `/api${path}`, opts)
   if (!r.ok) {
     let msg = `${r.status}`
     try { msg = (await r.json()).detail || msg } catch { /* not json */ }
@@ -8,7 +13,7 @@ async function req(path, opts) {
   return r.json()
 }
 
-export const api = {
+const live = {
   list: () => req('/documents'),
   get: (id) => req(`/documents/${id}`),
   metrics: () => req('/metrics'),
@@ -24,7 +29,23 @@ export const api = {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, value }),
   }),
   pageUrl: (id, n) => `/api/documents/${id}/pages/${n}.png`,
+  exportUrl: (fmt, id) => (id ? `/api/documents/${id}/export.${fmt}` : `/api/export.${fmt}`),
 }
+
+const readOnly = () => Promise.reject(new Error(READ_ONLY))
+
+const demo = {
+  list: () => req('/demo/documents.json'),
+  get: (id) => req(`/demo/docs/${encodeURIComponent(id)}.json`),
+  metrics: () => req('/demo/metrics.json'),
+  importGr: readOnly,
+  upload: readOnly,
+  review: readOnly,
+  pageUrl: (id, n) => `/demo/pages/${id}-${n}.webp`,
+  exportUrl: (fmt, id) => `/demo/export/${id || 'all'}.${fmt}`,
+}
+
+export const api = DEMO ? demo : live
 
 // Department folder names -> short Marathi + English labels.
 export const DEPTS = {

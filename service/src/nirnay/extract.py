@@ -8,13 +8,13 @@ Status rules (deliberately simple and explainable to a non-ML user):
 
 from __future__ import annotations
 
+import contextlib
 import re
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 
 from indic_normalize import clean_for_nlp, find_amounts, normalize_numerals
-
 from nirnay.reading import ReadLine, ReadPage
 from nirnay.textlayer import BBox
 
@@ -79,18 +79,14 @@ def _parse_date(text: str) -> date | None:
     t = normalize_numerals(text)
     found: list[tuple[int, date]] = []
     for m in _DATE.finditer(t):
-        try:
+        with contextlib.suppress(ValueError):
             found.append((m.start(), date(int(m["y"]), int(m["m"]), int(m["d"]))))
-        except ValueError:
-            pass
     for m in _DATE_WORDS.finditer(t):
         mon = _month(m["mon"])
         if mon is None:
             continue
-        try:
+        with contextlib.suppress(ValueError):
             found.append((m.start(), date(int(m["y"]), mon, int(m["d"]))))
-        except ValueError:
-            pass
     return min(found)[1] if found else None
 
 
@@ -256,7 +252,8 @@ def extract_gr(pages: list[ReadPage], gr_id: str | None = None) -> list[Field]:
             if len(touched) > 1:
                 checks.append("joined across a line break")
             first = next(i for i, (s0, s1, _) in enumerate(spans) if s0 < a.end and a.start < s1)
-            ctx = " ".join(_norm(sp[2].text) for sp in spans[max(first - 1, 0): first + len(touched) + 1])
+            around = spans[max(first - 1, 0): first + len(touched) + 1]
+            ctx = " ".join(_norm(sp[2].text) for sp in around)
             fields.append(Field(
                 id=f"amount-{len(fields)}", name="amount", value=str(a.value),
                 raw=a.text, page=page.number, bbox=_union(touched),

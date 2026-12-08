@@ -5,10 +5,11 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
@@ -75,7 +76,8 @@ class Store:
             c.execute(
                 "INSERT INTO documents (id, filename, gr_id, status, created_at, updated_at) "
                 "VALUES (?, ?, ?, 'queued', ?, ?) "
-                "ON CONFLICT(id) DO UPDATE SET status='queued', error=NULL, updated_at=excluded.updated_at",
+                "ON CONFLICT(id) DO UPDATE SET status='queued', error=NULL, "
+                "updated_at=excluded.updated_at",
                 (doc_id, filename, gr_id, now(), now()),
             )
 
@@ -107,7 +109,8 @@ class Store:
     def list(self) -> list[dict[str, Any]]:
         with self._conn() as c:
             rows = c.execute(
-                "SELECT id, filename, gr_id, status, error, engine, created_at, updated_at, summary "
+                "SELECT id, filename, gr_id, status, error, engine, created_at, "
+                "updated_at, summary "
                 "FROM documents ORDER BY created_at DESC"
             ).fetchall()
         out = []
@@ -150,5 +153,7 @@ def summarize(fields: list[dict[str, Any]]) -> dict[str, Any]:
         "date": get("date"),
         "gr_number": get("gr_number"),
         "amounts": sum(1 for f in fields if f["name"] == "amount"),
-        "amount_max": max((float(f["value"]) for f in fields if f["name"] == "amount"), default=None),
+        "amount_max": max(
+            (float(f["value"]) for f in fields if f["name"] == "amount"), default=None
+        ),
     }

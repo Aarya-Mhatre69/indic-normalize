@@ -21,3 +21,5 @@ htmlcov/
 data/
 *.sqlite3
 node_modules/
+web/public/demo/
+CONTEXT.md

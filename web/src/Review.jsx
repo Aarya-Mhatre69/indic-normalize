@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { api, deptLabel, inr, STATUS_LABEL } from './api.js'
+import { api, DEMO, deptLabel, inr, STATUS_LABEL } from './api.js'
 import { AppBar } from './Workspace.jsx'
 
 const GROUPS = [
@@ -38,7 +38,7 @@ function FieldCard({ f, hot, onHover, onAct }) {
       <div className="field__foot">
         <span className="conf" title="OCR confidence of the source line"><span><i style={{ width: `${f.confidence * 100}%` }} /></span>{f.confidence.toFixed(2)}</span>
         {f.checks?.length > 0 && <span className="checks">✓ {f.checks.join(' · ')}</span>}
-        {!REVIEWED.has(f.status) && (
+        {!DEMO && !REVIEWED.has(f.status) && (
           <span className="actions" onClick={(e) => e.stopPropagation()}>
             <button className="btn btn--primary" onClick={() => onAct(f, 'accept')}>Accept</button>
             <button className="btn btn--outline" onClick={() => setEditing(true)}>Correct</button>
@@ -127,8 +127,8 @@ export default function Review({ id }) {
           <h2>{deptLabel(get('department'))}</h2>
           <p className="panel__sub">{get('gr_number') || doc.gr_id} · {get('date') || 'no date'} · {fields.length} fields</p>
           <div className="filters">
-            <a className="btn btn--secondary" href={`/api/documents/${id}/export.csv`} download>Export CSV</a>
-            <a className="btn btn--outline" href={`/api/documents/${id}/export.json`} download>Export JSON</a>
+            <a className="btn btn--secondary" href={api.exportUrl('csv', id)} download>Export CSV</a>
+            <a className="btn btn--outline" href={api.exportUrl('json', id)} download>Export JSON</a>
           </div>
           <div className="filters">
             {FILTERS.map(([k, label]) => (

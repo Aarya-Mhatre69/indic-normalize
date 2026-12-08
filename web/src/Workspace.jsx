@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { api, deptLabel, inr } from './api.js'
+import { api, DEMO, REPO, deptLabel, inr } from './api.js'
 import { GovStrip, Logo } from './Landing.jsx'
 
 export function AppBar({ children, metrics }) {
@@ -77,8 +77,9 @@ export default function Workspace() {
           <div>
             <p className="eyebrow">कार्यक्षेत्र · Workspace</p>
             <h1>Government Resolutions</h1>
-            <p className="lede">Import a GR by its code, then open it to check what was read.</p>
+            <p className="lede">{DEMO ? 'Open any of the pilot GRs to see what was read, and where on the page.' : 'Import a GR by its code, then open it to check what was read.'}</p>
           </div>
+          {DEMO ? <a className="btn btn--saffron" href={REPO}>Run it with your own GRs</a> : (
           <form className="import" onSubmit={(e) => { e.preventDefault(); run(() => api.importGr(grId.trim()), `GR ${grId}`) }}>
             <input value={grId} onChange={(e) => setGrId(e.target.value)} placeholder="18-digit GR code" pattern="\d{18}" required />
             <button className="btn btn--primary" disabled={busy}>Import</button>
@@ -88,10 +89,11 @@ export default function Workspace() {
                 onChange={(e) => e.target.files[0] && run(() => api.upload(e.target.files[0]), e.target.files[0].name)} />
             </label>
           </form>
+          )}
         </div>
         <div className="ws__tools">
-          <a className="btn btn--outline" href="/api/export.csv" download>Export all as CSV</a>
-          <a className="btn btn--outline" href="/api/export.json" download>Export all as JSON</a>
+          <a className="btn btn--outline" href={api.exportUrl('csv')} download>Export all as CSV</a>
+          <a className="btn btn--outline" href={api.exportUrl('json')} download>Export all as JSON</a>
         </div>
         {msg && <p className={`notice ${msg.err ? 'notice--err' : 'notice--ok'}`}>{msg.text}</p>}
         <div className="doclist">
