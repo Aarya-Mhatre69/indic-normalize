@@ -4,7 +4,7 @@
 
 A GR is a Marathi PDF whose text layer is usually broken: copy a line and you get garbled Devanagari. Nirnay reads the page itself, pulls out the facts, and keeps the page and box each one came from, so a person can check any value in a second.
 
-**Live demo:** coming shortly (read-only, 38 real GRs).
+**[Live demo](https://nirnay-demo-beta.vercel.app)** (read-only, 38 real GRs)
 
 ![Nirnay home page](docs/img/home.jpg)
 
